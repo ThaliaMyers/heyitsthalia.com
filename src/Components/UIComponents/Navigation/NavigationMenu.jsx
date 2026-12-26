@@ -15,11 +15,13 @@ export default function NavigationMenu() {
     const [menuExpanded, setMenu] = useMenuExpanded();
     const [isClosing, setIsClosing] = useMenuIsClosing();
     
+    // Function run to open menu
     const openMenu = () => {
         setIsClosing(false);
         setMenu(true);
     };
     
+    // Function run to close menu
     const closeMenu = () => {
         setIsClosing(true);
         setTimeout(() => {
@@ -28,6 +30,7 @@ export default function NavigationMenu() {
         }, 550);
     };
     
+    // Opens/closes the menu based on its current state
     const toggleMenu = () => {
         if (menuExpanded && !isClosing) {
             closeMenu();
@@ -36,13 +39,13 @@ export default function NavigationMenu() {
         }
     };
     
-    // Handle menu open/close shortcut
+    // Handle menu open/close keyboard shortcut
     useEffect(() => {
         const handleKeyDown = (e) => {
             // Ignore shortcuts when typing in an input
             const tag = document.activeElement?.tagName;
             if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
-
+            
             if (e.key === '/') {
                 e.preventDefault();
                 toggleMenu();
@@ -67,6 +70,10 @@ export default function NavigationMenu() {
                 <NavLink className="homeIcon" to="/" onClick={closeMenu}>
                     <img src={homeIcon} alt="Home" />
                 </NavLink>
+                
+                {/*TODO: Add search bar here*/}
+                <input className={"search-input"} />
+                
                 <button
                     className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
                     type="button"
@@ -83,6 +90,7 @@ export default function NavigationMenu() {
                     </span>
                 </button>
                 
+                {/*Hamburger menu overlay*/}
                 <div className={overlayClass} onClick={closeMenu}>
                     <nav className="nav-menu" onClick={(e) => e.stopPropagation()}>
                         <ul>
