@@ -10,7 +10,7 @@ import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
 import instagramIconGradient from "@/Assets/Images/Icons/Socials/instagram_icon_gradient.svg";
 
-
+// TODO: Update this to TypeScript
 export default function NavigationMenu() {
     const [menuExpanded, setMenu] = useMenuExpanded();
     const [isClosing, setIsClosing] = useMenuIsClosing();

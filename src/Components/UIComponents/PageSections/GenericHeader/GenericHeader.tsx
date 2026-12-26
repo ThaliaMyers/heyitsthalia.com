@@ -1,6 +1,6 @@
 import styles from './GenericHeader.module.scss'
-import BlueprintGrid from "../../UIComponents/BlueprintGrid/StaticGrid/BlueprintGrid.tsx";
-import BlueprintGridInteractive from "../../UIComponents/BlueprintGrid/InteractiveGrid/BlueprintGridInteractive.tsx";
+import BlueprintGrid from "../../BlueprintGrid/StaticGrid/BlueprintGrid.tsx";
+import BlueprintGridInteractive from "../../BlueprintGrid/InteractiveGrid/BlueprintGridInteractive.tsx";
 
 interface GenericHeaderProps {
     middleText: string;

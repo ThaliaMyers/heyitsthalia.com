@@ -1,5 +1,5 @@
 import styles from "./AboutMe.module.scss";
-import GenericHeader from "../../Components/GenericSections/GenericHeader/GenericHeader.tsx";
+import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 
 export default function AboutMe() {
     return (

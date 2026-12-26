@@ -1,6 +1,6 @@
 import styles from "./Footer.module.scss"
 // import "../../../DefaultStyles/TextStyles.module.scss"
-import GradientTextHeader from "../TextComponents/GradientTextHeader/GradientTextHeader.tsx";
+import GradientTextHeader from "../../TextComponents/GradientTextHeader/GradientTextHeader.tsx";
 import {NavLink} from "react-router";
 
 export default function Footer() {

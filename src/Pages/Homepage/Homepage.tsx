@@ -1,10 +1,10 @@
 import '../../DefaultStyles/TextStyles.module.scss'
 import styles from './Homepage.module.scss'
 import Interests from "./InterestsSection/Interests.jsx";
-import GenericHeader from "../../Components/GenericSections/GenericHeader/GenericHeader.tsx";
+import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 import {calculateAge} from "../../Components/Helpers/CalculateAge.tsx";
 import {getArticle} from "../../Components/Helpers/GetNumArticle.tsx";
-import Footer from "@/Components/UIComponents/Footer/Footer.tsx";
+import Footer from "@/Components/UIComponents/PageSections/Footer/Footer.tsx";
 import {useEffect, useState} from "react";
 
 export default function Homepage() {
@@ -29,7 +29,7 @@ export default function Homepage() {
                 "Technology is the creative manifestation of the jumble of\n" +
                 "ideas I call my brain. Oh, and I'm also probably one of the\n" +
                 "biggest nerds you'll ever meet."
-            }></GenericHeader>
+            } />
             
             <hr />
             

@@ -19,7 +19,7 @@ export class GenericProjectService {
             } catch (error) {
                 this.loading = null;
                 if (isDevelopment()) {
-                    console.error("Error getting photo albums:", error);
+                    console.error("Error getting generic projects:", error);
                 }
                 throw error;
             }
