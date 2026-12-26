@@ -41,11 +41,15 @@ export default function NavigationMenu() {
     
     // Handle menu open/close keyboard shortcut
     useEffect(() => {
-        const handleKeyDown = (e) => {
+        const handleKeyDown = (e: KeyboardEvent) => {
             // Ignore shortcuts when typing in an input
-            const tag = document.activeElement?.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+            const el = document.activeElement;
+            if (
+                el instanceof HTMLElement &&
+                (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
+            ) return;
             
+            // Check for input - slash to toggle or escape key to close
             if (e.key === '/') {
                 e.preventDefault();
                 toggleMenu();

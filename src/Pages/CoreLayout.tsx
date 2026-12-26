@@ -1,7 +1,7 @@
 import styles from "./CoreLayout.module.scss";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import CustomCursor from "../Components/UIComponents/CustomCursor/CustomCursor.tsx";
-import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.jsx";
+import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.js";
 import ScrollToTop from "../Components/Helpers/ScrollManagement/ScrollToTop/ScrollToTop.tsx";
 import Homepage from "./Homepage/Homepage.tsx";
 import Contact from "./Contact/Contact.tsx";
