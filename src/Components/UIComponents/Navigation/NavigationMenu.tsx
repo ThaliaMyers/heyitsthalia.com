@@ -1,17 +1,18 @@
 // CSS Imports
-import './NavigationStyles/hamburgers.scss'
-import './NavigationStyles/NavigationMenu.scss'
-import homeIconStyles from './NavigationStyles/HomeIcon.module.scss'
-import menuOverlayStyles from './NavigationStyles/MenuOverlay.module.scss'
-import searchBarStyles from './NavigationStyles/SearchBar.module.scss'
+import '@/Components/UIComponents/Navigation/Styles/hamburgers.scss'
+import '@/Components/UIComponents/Navigation/Styles/NavigationMenu.scss'
+import homeIconStyles from '@/Components/UIComponents/Navigation/Styles/HomeIcon.module.scss'
+import menuOverlayStyles from '@/Components/UIComponents/Navigation/Styles/MenuOverlay.module.scss'
+import searchBarStyles from '@/Components/UIComponents/Navigation/Styles/SearchBar.module.scss'
 // Library Imports
 import {useEffect } from "react";
 import { NavLink } from "react-router";
-import homeIcon from './home-icon-image.svg';
 // Class Imports
 import {useMenuIsClosing} from "./ContextProviders/MenuIsClosingContext.tsx";
 import {useMenuExpanded} from "./ContextProviders/MenuExpandedProvider.tsx";
 // File Imports
+import homeIcon from './Icons/home-icon-image.svg';
+import searchIcon from './Icons/search-icon-image.svg';
 import githubIcon from "@/Assets/Images/Icons/Socials/github_icon.svg";
 import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
@@ -85,7 +86,23 @@ export default function NavigationMenu() {
                     </NavLink>
                     
                     {/*TODO: Add search bar here*/}
-                    <input className={searchBarStyles.searchInput} placeholder="Search" />
+                    {/*<div className={searchBarStyles.searchContainer}>*/}
+                    {/*    <div className={searchBarStyles.searchContainerItems}>*/}
+                    {/*        <img src={searchIcon} alt="Search Icon" className={searchBarStyles.searchIcon} />*/}
+                    {/*        <input className={searchBarStyles.searchInput} placeholder="Search" />*/}
+                    {/*    </div>*/}
+                    {/*</div>*/}
+                    <label className={searchBarStyles.searchContainer}>
+                        <div className={searchBarStyles.searchContainerItems}>
+                            <img src={searchIcon} alt="" className={searchBarStyles.searchIcon} />
+                            <input
+                                type="search"
+                                aria-label="Search"
+                                className={searchBarStyles.searchInput}
+                                placeholder="Search"
+                            />
+                        </div>
+                    </label>
                     
                     <div className={menuOverlayStyles.horizontalSpacer} />
                     

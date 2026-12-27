@@ -1,0 +1,80 @@
+@use "variables";
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    
+    width: 100%;
+    max-width: variables.$menuPillHeight;
+    overflow: clip;
+    
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(variables.$menuButtonBlur);
+    transition-property: opacity, filter, background-color, border, max-width;
+    transition-duration: variables.$hoverTransitionDuration;
+    transition-timing-function: ease-in-out;
+    cursor: pointer;
+}
+
+.searchContainer:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.searchContainer:focus-within {
+    max-width: 300px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: text;
+}
+
+.searchContainerItems {
+    padding-left: 15px;
+    padding-right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.searchIcon {
+    height: 20px;
+}
+
+.searchInput {
+    box-sizing: border-box;
+    height: variables.$menuPillHeight;
+    //max-width: variables.$menuPillHeight;
+    //width: 100%;
+    //padding: 12px 12px 12px 12px;
+    border: none;
+    background-color: transparent;
+    
+    transition-property: max-width;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+    
+    color: #fff;
+    font-family: var(--default-font), monospace;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.searchInput:focus {
+    max-width: 325px;
+    outline: none;
+}
+
+.searchInput::placeholder {
+    height: 1.4em;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--default-font), monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    user-select: none;
+}
