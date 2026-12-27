@@ -16,7 +16,7 @@ export default function PhotographyPage() {
             } bigText={
                 "Photography"
             } smallText={
-                "This is a temporary header"
+                ""
             } />
             
             <hr />

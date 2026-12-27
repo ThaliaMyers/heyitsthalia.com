@@ -119,7 +119,7 @@ export default function NavigationMenu() {
                                 <NavLink
                                     className={searchBarStyles.searchResult}
                                     key={p.id}
-                                    to={p.subpagePath}
+                                    to={"/projects" + p.subpagePath}
                                     onClick={(e) => {
                                         // Remove focus so the search collapses on navigation
                                         e.currentTarget.blur();

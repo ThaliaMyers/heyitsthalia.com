@@ -1,0 +1,14 @@
+.headerParent {
+    position: relative;
+    min-height: calc(50vh - 0px);
+    display: flex;
+    align-items: flex-end;
+    overflow-y: visible;
+}
+
+.bigText {
+    line-height: 0.8;
+    padding-top: 0.15em;
+    //padding-bottom: 0.15em;
+    margin: 0;
+}

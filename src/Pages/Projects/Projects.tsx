@@ -1,4 +1,3 @@
-import {useEffect, useState} from "react";
 import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 
 export default function ProjectsPage() {

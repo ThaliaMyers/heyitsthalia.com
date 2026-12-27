@@ -31,6 +31,9 @@ export default function CoreLayout() {
                             {/*Projects Pages*/}
                             <Route path="/projects" element={<ProjectsPage />}/>
                             <Route path="/projects/photography" element={<PhotographyPage />}/>
+                            
+                            {/*TODO: Program 404 page*/}
+                            <Route path="*" element={<PhotographyPage />}/>
                         </Routes>
                     </BrowserRouter>
                     <CustomCursor />
