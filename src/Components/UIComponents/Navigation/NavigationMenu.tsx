@@ -1,9 +1,10 @@
 // CSS Imports
-import '@/Components/UIComponents/Navigation/Styles/hamburgers.scss'
-import '@/Components/UIComponents/Navigation/Styles/NavigationMenu.scss'
-import homeIconStyles from '@/Components/UIComponents/Navigation/Styles/HomeIcon.module.scss'
-import menuOverlayStyles from '@/Components/UIComponents/Navigation/Styles/MenuOverlay.module.scss'
-import searchBarStyles from '@/Components/UIComponents/Navigation/Styles/SearchBar.module.scss'
+import '@/Components/UIComponents/Navigation/Resources/Styles/hamburgers.scss'
+import '@/Components/UIComponents/Navigation/Resources/Styles/NavigationMenu.scss'
+import homeIconStyles from '@/Components/UIComponents/Navigation/Resources/Styles/HomeIcon.module.scss'
+import menuButtonStyles from '@/Components/UIComponents/Navigation/Resources/Styles/MenuButton.module.scss'
+import menuOverlayStyles from '@/Components/UIComponents/Navigation/Resources/Styles/MenuOverlay.module.scss'
+import searchBarStyles from '@/Components/UIComponents/Navigation/Resources/Styles/SearchBar.module.scss'
 // Library Imports
 import {useEffect } from "react";
 import { NavLink } from "react-router";
@@ -11,8 +12,8 @@ import { NavLink } from "react-router";
 import {useMenuIsClosing} from "./ContextProviders/MenuIsClosingContext.tsx";
 import {useMenuExpanded} from "./ContextProviders/MenuExpandedProvider.tsx";
 // File Imports
-import homeIcon from './Icons/home-icon-image.svg';
-import searchIcon from './Icons/search-icon-image.svg';
+import homeIcon from '@/Components/UIComponents/Navigation/Resources/Icons/home-icon-image.svg';
+import searchIcon from '@/Components/UIComponents/Navigation/Resources/Icons/search-icon-image.svg';
 import githubIcon from "@/Assets/Images/Icons/Socials/github_icon.svg";
 import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
@@ -80,7 +81,7 @@ export default function NavigationMenu() {
     return (
         <>
             <nav>
-                <div className={menuOverlayStyles.navbarContainer}>
+                <div className={menuButtonStyles.navbarContainer}>
                     <NavLink className={homeIconStyles.homeIcon} to="/" onClick={closeMenu}>
                         <img src={homeIcon} alt="Home" />
                     </NavLink>
@@ -104,7 +105,7 @@ export default function NavigationMenu() {
                         </div>
                     </label>
                     
-                    <div className={menuOverlayStyles.horizontalSpacer} />
+                    <div className={menuButtonStyles.horizontalSpacer} />
                     
                     <button
                         className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
@@ -114,12 +115,12 @@ export default function NavigationMenu() {
                         <span className="hamburger-box">
                             <span className="hamburger-inner"></span>
                         </span>
-                        <span className={menuOverlayStyles.menuLabelTrack}>
+                        <span className={menuButtonStyles.menuLabelTrack}>
                             {/*<span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>*/}
                             <span
-                                className={`${menuOverlayStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuOverlayStyles['menuLabelInner--open']}` : ''}`}>
-                                <span className={menuOverlayStyles.menuLabelText}>Menu</span>
-                                <span className={menuOverlayStyles.menuLabelText}>Close</span>
+                                className={`${menuButtonStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuButtonStyles['menuLabelInner--open']}` : ''}`}>
+                                <span className={menuButtonStyles.menuLabelText}>Menu</span>
+                                <span className={menuButtonStyles.menuLabelText}>Close</span>
                             </span>
                         </span>
                     </button>

@@ -1,0 +1,47 @@
+@use "variables";
+
+.horizontalSpacer {
+    margin-left: auto;
+}
+
+.navbarContainer {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.menuLabelTrack {
+    overflow: hidden;
+    height: 1.4em;
+    width: 3.6em;
+}
+
+.menuLabelInner {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuLabelInner--open {
+    transform: translateY(-50%);
+}
+
+.menuLabelText {
+    height: 1.4em;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--default-font), monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    letter-spacing: 0.08em;
+    user-select: none;
+}

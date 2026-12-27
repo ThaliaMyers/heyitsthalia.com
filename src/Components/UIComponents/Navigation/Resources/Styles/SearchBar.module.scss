@@ -45,12 +45,8 @@
 .searchInput {
     box-sizing: border-box;
     height: variables.$menuPillHeight;
-    //max-width: variables.$menuPillHeight;
-    //width: 100%;
-    //padding: 12px 12px 12px 12px;
     border: none;
     background-color: transparent;
-    
     transition-property: max-width;
     transition-duration: 0.2s;
     transition-timing-function: ease-in-out;
