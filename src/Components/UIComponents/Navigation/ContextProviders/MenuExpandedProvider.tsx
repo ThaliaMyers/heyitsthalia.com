@@ -2,8 +2,15 @@ import {createContext, type ReactNode, useContext, useMemo, useState} from "reac
 
 type MenuExpandedValue = [boolean, (v: boolean) => void];
 
+// Container for the provider data
 const MenuExpandedContext = createContext<MenuExpandedValue | null>(null);
 
+/**
+ * Supplies menu expanded boolean values to child components.
+ * @param param0
+ * @param param0.children
+ * @constructor
+ */
 export function MenuExpandedProvider({ children }: {children: ReactNode }) {
     const [isClosing, setIsClosing] = useState(false);
     

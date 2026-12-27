@@ -1,18 +1,27 @@
-import './hamburgers.css'
-import './NavigationMenu.scss'
+// CSS Imports
+// Global hamburger library first, then our overrides so they win on source order
+import './NavigationStyles/hamburgers.scss'
+import './NavigationStyles/NavigationMenu.scss'
+import homeIconStyles from './NavigationStyles/HomeIcon.module.scss'
+import menuOverlayStyles from './NavigationStyles/MenuOverlay.module.scss'
+import searchBarStyles from './NavigationStyles/SearchBar.module.scss'
+// Library Imports
 import {useEffect } from "react";
-import { NavLink} from "react-router";
+import { NavLink } from "react-router";
 import homeIcon from './home-icon-image.svg';
+// Class Imports
 import {useMenuIsClosing} from "./ContextProviders/MenuIsClosingContext.tsx";
 import {useMenuExpanded} from "./ContextProviders/MenuExpandedProvider.tsx";
+// File Imports
 import githubIcon from "@/Assets/Images/Icons/Socials/github_icon.svg";
 import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
 import instagramIconGradient from "@/Assets/Images/Icons/Socials/instagram_icon_gradient.svg";
 
-// TODO: Update this to TypeScript
 export default function NavigationMenu() {
+    // Manages menuExpanded state through provider
     const [menuExpanded, setMenu] = useMenuExpanded();
+    // Manages isClosing state through provider
     const [isClosing, setIsClosing] = useMenuIsClosing();
     
     // Function run to open menu
@@ -63,20 +72,20 @@ export default function NavigationMenu() {
     }, [menuExpanded, isClosing]);
     
     const overlayClass = [
-        'nav-overlay',
-        menuExpanded && !isClosing ? 'nav-overlay--open' : '',
-        isClosing ? 'nav-overlay--closing' : '',
+        menuOverlayStyles['navOverlay'],
+        menuExpanded && !isClosing && menuOverlayStyles['navOverlay--open'],
+        isClosing && menuOverlayStyles['navOverlay--closing'],
     ].filter(Boolean).join(' ');
     
     return (
         <>
             <nav>
-                <NavLink className="homeIcon" to="/" onClick={closeMenu}>
+                <NavLink className={homeIconStyles.homeIcon} to="/" onClick={closeMenu}>
                     <img src={homeIcon} alt="Home" />
                 </NavLink>
                 
                 {/*TODO: Add search bar here*/}
-                <input className={"search-input"} />
+                <input className={searchBarStyles.searchInput} />
                 
                 <button
                     className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
@@ -86,17 +95,19 @@ export default function NavigationMenu() {
                     <span className="hamburger-box">
                         <span className="hamburger-inner"></span>
                     </span>
-                    <span className="menu-label-track">
-                        <span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>
-                            <span className="menu-label-text">Menu</span>
-                            <span className="menu-label-text">Close</span>
+                    <span className={menuOverlayStyles.menuLabelTrack}>
+                        {/*<span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>*/}
+                        <span
+                            className={`${menuOverlayStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuOverlayStyles['menuLabelInner--open']}` : ''}`}>
+                            <span className={menuOverlayStyles.menuLabelText}>Menu</span>
+                            <span className={menuOverlayStyles.menuLabelText}>Close</span>
                         </span>
                     </span>
                 </button>
                 
                 {/*Hamburger menu overlay*/}
                 <div className={overlayClass} onClick={closeMenu}>
-                    <nav className="nav-menu" onClick={(e) => e.stopPropagation()}>
+                    <nav className={menuOverlayStyles.navMenu} onClick={(e) => e.stopPropagation()}>
                         <ul>
                             <li>
                                 <NavLink to="/" onClick={closeMenu} viewTransition>Home</NavLink>
@@ -110,21 +121,22 @@ export default function NavigationMenu() {
                             <li>
                                 <NavLink to="/contact" onClick={closeMenu} viewTransition>Contact</NavLink>
                             </li>
-                            <li className={"socialsRow"}>
-                                <div className={"socialsContainer"}>
+                            <li className={menuOverlayStyles.socialsRow}>
+                                {/*TODO: Make this a separate component that accepts a URL*/}
+                                <div className={menuOverlayStyles.socialsContainer}>
                                     <a href={"https://github.com/ThaliaMyers"} className={"socialsIconLink"}>
-                                        <img src={githubIcon} className={"socialsIcon"}/>
+                                        <img src={githubIcon} className={menuOverlayStyles.socialsIcon}/>
                                     </a>
                                     <a href={"https://github.com/ThaliaMyers"} className={"socialsIconLink"}>
-                                        <img src={githubIconGradient} className={"overlaySocialsIcon"}/>
+                                        <img src={githubIconGradient} className={menuOverlayStyles.overlaySocialsIcon}/>
                                     </a>
                                 </div>
-                                <div className={"socialsContainer"}>
+                                <div className={menuOverlayStyles.socialsContainer}>
                                     <a href={"https://www.instagram.com/heyitsthaliamyers"} className={"socialsIconLink"}>
-                                        <img src={instagramIcon} className={"socialsIcon"}/>
+                                        <img src={instagramIcon} className={menuOverlayStyles.socialsIcon}/>
                                     </a>
                                     <a href={"https://www.instagram.com/heyitsthaliamyers"} className={"socialsIconLink"}>
-                                        <img src={instagramIconGradient} className={"overlaySocialsIcon"}/>
+                                        <img src={instagramIconGradient} className={menuOverlayStyles.overlaySocialsIcon}/>
                                     </a>
                                 </div>
                             </li>

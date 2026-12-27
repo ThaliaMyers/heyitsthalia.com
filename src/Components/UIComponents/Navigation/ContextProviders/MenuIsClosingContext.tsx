@@ -2,8 +2,15 @@ import {createContext, type ReactNode, useContext, useMemo, useState} from "reac
 
 type MenuIsClosingValue = [boolean, (v: boolean) => void];
 
+// Container for the provider data
 const MenuIsClosingContext = createContext<MenuIsClosingValue | null>(null);
 
+/**
+ * Supplies menu closing boolean values to child components.
+ * @param param0
+ * @param param0.children
+ * @constructor
+ */
 export function MenuIsClosingProvider({ children }: {children: ReactNode }) {
     const [isClosing, setIsClosing] = useState(false);
     

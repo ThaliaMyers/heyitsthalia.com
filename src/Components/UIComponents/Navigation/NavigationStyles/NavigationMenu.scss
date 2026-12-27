@@ -1,0 +1,68 @@
+@use "variables";
+
+// These rules override the global hamburgers.scss library classes,
+// so they are wrapped in  to keep CSS Modules from hashing them.
+
+// Menu Button
+.hamburger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    // Capsule Shape
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 12px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #00000080;
+    backdrop-filter: blur(variables.$menuButtonBlur);
+    transition-property: opacity, filter, background-color;
+    transition-duration: 0.2s;
+    transition-timing-function: linear;
+    cursor: pointer;
+}
+
+.hamburger:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger-box {
+    width: 26px;
+    height: 20px;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+    width: 26px;
+    height: 3px;
+}
+
+// General (non-collapse) bar spacing
+.hamburger-inner::before { top: -9px; }
+.hamburger-inner::after  { bottom: -9px; }
+
+// Collapse variant: inner sits at bottom, after/before sit above it
+.hamburger--collapse .hamburger-inner::after {
+    top: -18px;
+}
+
+// Collapse active: inner must translate exactly the center-to-center distance (9px)
+.hamburger--collapse.is-active .hamburger-inner {
+    transform: translate3d(0, -9px, 0) rotate(-45deg);
+}
+
+.hamburger .hamburger-inner,
+.hamburger .hamburger-inner::before,
+.hamburger .hamburger-inner::after {
+    background-color: #fff;
+}
+
+.hamburger.is-active .hamburger-inner,
+.hamburger.is-active .hamburger-inner::before,
+.hamburger.is-active .hamburger-inner::after {
+    background-color: #fff;
+}
