@@ -1,5 +1,4 @@
 // CSS Imports
-// Global hamburger library first, then our overrides so they win on source order
 import './NavigationStyles/hamburgers.scss'
 import './NavigationStyles/NavigationMenu.scss'
 import homeIconStyles from './NavigationStyles/HomeIcon.module.scss'
@@ -80,30 +79,34 @@ export default function NavigationMenu() {
     return (
         <>
             <nav>
-                <NavLink className={homeIconStyles.homeIcon} to="/" onClick={closeMenu}>
-                    <img src={homeIcon} alt="Home" />
-                </NavLink>
-                
-                {/*TODO: Add search bar here*/}
-                <input className={searchBarStyles.searchInput} />
-                
-                <button
-                    className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
-                    type="button"
-                    onClick={toggleMenu}
-                >
-                    <span className="hamburger-box">
-                        <span className="hamburger-inner"></span>
-                    </span>
-                    <span className={menuOverlayStyles.menuLabelTrack}>
-                        {/*<span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>*/}
-                        <span
-                            className={`${menuOverlayStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuOverlayStyles['menuLabelInner--open']}` : ''}`}>
-                            <span className={menuOverlayStyles.menuLabelText}>Menu</span>
-                            <span className={menuOverlayStyles.menuLabelText}>Close</span>
+                <div className={menuOverlayStyles.navbarContainer}>
+                    <NavLink className={homeIconStyles.homeIcon} to="/" onClick={closeMenu}>
+                        <img src={homeIcon} alt="Home" />
+                    </NavLink>
+                    
+                    {/*TODO: Add search bar here*/}
+                    <input className={searchBarStyles.searchInput} placeholder="Search" />
+                    
+                    <div className={menuOverlayStyles.horizontalSpacer} />
+                    
+                    <button
+                        className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
+                        type="button"
+                        onClick={toggleMenu}
+                    >
+                        <span className="hamburger-box">
+                            <span className="hamburger-inner"></span>
                         </span>
-                    </span>
-                </button>
+                        <span className={menuOverlayStyles.menuLabelTrack}>
+                            {/*<span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>*/}
+                            <span
+                                className={`${menuOverlayStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuOverlayStyles['menuLabelInner--open']}` : ''}`}>
+                                <span className={menuOverlayStyles.menuLabelText}>Menu</span>
+                                <span className={menuOverlayStyles.menuLabelText}>Close</span>
+                            </span>
+                        </span>
+                    </button>
+                </div>
                 
                 {/*Hamburger menu overlay*/}
                 <div className={overlayClass} onClick={closeMenu}>
@@ -123,6 +126,7 @@ export default function NavigationMenu() {
                             </li>
                             <li className={menuOverlayStyles.socialsRow}>
                                 {/*TODO: Make this a separate component that accepts a URL*/}
+                                {/*TODO: Add alt text*/}
                                 <div className={menuOverlayStyles.socialsContainer}>
                                     <a href={"https://github.com/ThaliaMyers"} className={"socialsIconLink"}>
                                         <img src={githubIcon} className={menuOverlayStyles.socialsIcon}/>

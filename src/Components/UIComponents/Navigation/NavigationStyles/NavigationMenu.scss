@@ -5,11 +5,13 @@
 
 // Menu Button
 .hamburger {
-    position: fixed;
+    //position: fixed;
     top: 20px;
     right: 20px;
     z-index: 100;
+    height: variables.$menuPillHeight;
     // Capsule Shape
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 8px;
