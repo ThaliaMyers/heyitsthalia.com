@@ -1,9 +1,10 @@
 @use "variables";
 
-.searchContainer {
+.searchFieldContainer {
     display: flex;
     align-items: center;
     
+    height: variables.$menuPillHeight;
     width: 100%;
     max-width: variables.$menuPillHeight;
     overflow: clip;
@@ -18,19 +19,19 @@
     cursor: pointer;
 }
 
-.searchContainer:hover {
+.searchFieldContainer:hover {
     opacity: 1;
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-.searchContainer:focus-within {
+.searchFieldContainer:focus-within {
     max-width: 300px;
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.35);
     cursor: text;
 }
 
-.searchContainerItems {
+.searchFieldContainerItems {
     padding-left: 15px;
     padding-right: 15px;
     display: flex;
@@ -44,12 +45,11 @@
 
 .searchInput {
     box-sizing: border-box;
-    height: variables.$menuPillHeight;
     border: none;
     background-color: transparent;
     transition-property: max-width;
     transition-duration: 0.2s;
-    transition-timing-function: ease-in-out;
+    transition-timing-function: ease-out;
     
     color: #fff;
     opacity: 0;
@@ -78,4 +78,32 @@
     font-size: 1rem;
     color: #fff;
     user-select: none;
+}
+
+.searchResults {
+    display: flex;
+    flex-direction: column;
+    border-radius: variables.$menuPillHeight/2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(variables.$menuButtonBlur);
+}
+
+// Hide results whenever neither the input nor a result link has focus
+.searchContainer:not(:focus-within) .searchResults {
+    display: none;
+}
+
+.searchResult {
+    display: block;
+    box-sizing: border-box;
+    height: variables.$menuPillHeight;
+    align-content: center;
+    padding: 15px;
+    color: inherit;
+    text-decoration: none;
+    //border-radius: 999px;
+    //border: 1px solid rgba(255, 255, 255, 0.2);
+    //background-color: rgba(0, 0, 0, 0.5);
+    //backdrop-filter: blur(variables.$menuButtonBlur);
 }
