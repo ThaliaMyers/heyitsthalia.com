@@ -1,0 +1,182 @@
+@use "variables";
+
+// Menu slide close
+.menuLabelTrack {
+    overflow: hidden;
+    height: 1.4em;
+    width: 3.6em;
+}
+
+.menuLabelInner {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuLabelInner--open {
+    transform: translateY(-50%);
+}
+
+.menuLabelText {
+    height: 1.4em;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--default-font), monospace;
+    font-size: 1rem;
+    color: #fff;
+    letter-spacing: 0.08em;
+    user-select: none;
+}
+
+// Overlay panel
+.navOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    backdrop-filter: blur(variables.$backgroundBlur);
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: 94px;
+    padding-right: 20px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+.navOverlay--open {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.navOverlay--closing {
+    transform: translateX(100%);
+    pointer-events: none;
+}
+
+// Nav items
+.navMenu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 28px;
+}
+
+.navMenu li {
+    opacity: 0;
+}
+
+// Open - slide in from right
+.navOverlay--open .navMenu li {
+    animation: navItemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.navOverlay--open .navMenu li:nth-child(1) { animation-delay: 0.22s; }
+.navOverlay--open .navMenu li:nth-child(2) { animation-delay: 0.32s; }
+.navOverlay--open .navMenu li:nth-child(3) { animation-delay: 0.42s; }
+.navOverlay--open .navMenu li:nth-child(4) { animation-delay: 0.52s; }
+
+@keyframes navItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(100vw);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+// Close - slide out to right
+.navOverlay--closing .navMenu li {
+    opacity: 1;
+    transform: translateX(0);
+    animation: navItemOut 0.28s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.navOverlay--closing .navMenu li:nth-child(4) { animation-delay: 0s; }
+.navOverlay--closing .navMenu li:nth-child(3) { animation-delay: 0.06s; }
+.navOverlay--closing .navMenu li:nth-child(2) { animation-delay: 0.12s; }
+.navOverlay--closing .navMenu li:nth-child(1) { animation-delay: 0.18s; }
+
+@keyframes navItemOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100vw);
+    }
+}
+
+// Links
+.navMenu a {
+    font-family: var(--default-font), monospace;
+    font-size: 3rem;
+    font-weight: bold;
+    text-decoration: none;
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    color: transparent;
+    background-clip: text;
+    transition: opacity 0.2s ease;
+}
+
+.navMenu a:hover {
+    opacity: 0.6;
+}
+
+.navMenu a.active {
+    color: white;
+}
+
+
+.socialsRow {
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-right: 10px;
+}
+
+.socialsContainer {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    margin-left: 30px;
+}
+
+.socialsIcon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    fill: white;
+    transition: fill 200ms ease-in-out;
+}
+
+.overlaySocialsIcon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0.0;
+    transition: opacity 200ms ease-in-out;
+}
+
+.overlaySocialsIcon:hover {
+    opacity: 1;
+}
+
+.socialsIcon:hover {
+    fill: url(#Gradient);
+}

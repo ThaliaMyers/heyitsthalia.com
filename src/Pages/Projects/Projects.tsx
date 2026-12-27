@@ -1,7 +1,5 @@
-import {getWebsitePhotoAlbums} from "@/Firebase/PhotoAlbum/PhotoAlbumService.tsx";
 import {useEffect, useState} from "react";
-import type {PhotoAlbum} from "@/Firebase/PhotoAlbum/PhotoAlbum.ts";
-import GenericHeader from "@/Components/GenericSections/GenericHeader/GenericHeader.tsx";
+import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 
 export default function ProjectsPage() {
     return(

@@ -1,7 +1,7 @@
 import styles from "./CoreLayout.module.scss";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import CustomCursor from "../Components/UIComponents/CustomCursor/CustomCursor.tsx";
-import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.jsx";
+import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.js";
 import ScrollToTop from "../Components/Helpers/ScrollManagement/ScrollToTop/ScrollToTop.tsx";
 import Homepage from "./Homepage/Homepage.tsx";
 import Contact from "./Contact/Contact.tsx";
@@ -11,6 +11,7 @@ import {MenuIsClosingProvider} from "../Components/UIComponents/Navigation/Conte
 import {MenuExpandedProvider} from "../Components/UIComponents/Navigation/ContextProviders/MenuExpandedProvider.tsx";
 import PhotographyPage from "@/Pages/Projects/Photography/Photography.tsx";
 import ProjectsPage from "@/Pages/Projects/Projects.tsx";
+import {GenericProjectService} from "@/Firebase/Database/GenericProject/GenericProjectService.ts";
 
 export default function CoreLayout() {
     return (
@@ -21,6 +22,7 @@ export default function CoreLayout() {
                         <ScrollToTop />
                         <NavigationMenu />
                         <Routes>
+                            {/*Core Navigation Pages*/}
                             <Route path="/" element={<Homepage />} />
                             <Route path="/home" element={<Navigate to="/" replace />} />
                             <Route path="/contact" element={<Contact />} />

@@ -1,5 +1,5 @@
 import styles from './Contact.module.scss'
-import GenericHeader from "../../Components/GenericSections/GenericHeader/GenericHeader.tsx";
+import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 import ContactDetails from "./ContactDetails/ContactDetails.tsx";
 import ContactForm from "./ContactForm/ContactForm.tsx";
 
