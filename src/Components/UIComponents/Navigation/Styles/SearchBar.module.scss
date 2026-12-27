@@ -56,9 +56,14 @@
     transition-timing-function: ease-in-out;
     
     color: #fff;
+    opacity: 0;
     font-family: var(--default-font), monospace;
     font-weight: bold;
     font-size: 1rem;
+}
+
+.searchInput:focus {
+    opacity: 1;
 }
 
 .searchInput:focus {
