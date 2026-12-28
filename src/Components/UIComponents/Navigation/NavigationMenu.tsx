@@ -18,8 +18,8 @@ import githubIcon from "@/Assets/Images/Icons/Socials/github_icon.svg";
 import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
 import instagramIconGradient from "@/Assets/Images/Icons/Socials/instagram_icon_gradient.svg";
-import {useGenericProjectService} from "@/Firebase/Database/GenericProject/GenericProjectService.ts";
-import type {GenericProject} from "@/Firebase/Database/GenericProject/GenericProject.ts";
+import {useGenericProjectService} from "@/Components/Helpers/Firebase/Firestore/GenericProject/GenericProjectService.ts";
+import type {GenericProject} from "@/Components/Helpers/Firebase/Firestore/GenericProject/GenericProject.ts";
 
 export default function NavigationMenu() {
     // Manages menuExpanded state through provider

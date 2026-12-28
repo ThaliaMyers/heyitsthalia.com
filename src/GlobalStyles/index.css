@@ -8,6 +8,6 @@ hr {
 body {
     background-color: #363747;
     margin: 0;
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
 }
 

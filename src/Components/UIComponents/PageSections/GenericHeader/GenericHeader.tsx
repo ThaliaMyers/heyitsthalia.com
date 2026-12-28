@@ -19,12 +19,14 @@ export default function GenericHeader(props: GenericHeaderProps) {
                     <div className={headerBottomStyles.headerParent}>
                         <BlueprintGrid></BlueprintGrid>
                         
-                        <section className={styles.headerSection}>
+                        <section className={`${styles.headerSection} ${headerBottomStyles.headerSection}`}>
                             <h1 className={`${styles.bigTextBase} ${headerBottomStyles.bigText}`}>
                                 {props.bigText}
                             </h1>
                         </section>
                     </div>
+
+                    <hr className={headerBottomStyles.divider} />
                 </div>
             </>
         )

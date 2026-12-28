@@ -1,3 +1,5 @@
+@use "globalVariables";
+
 body {
     background-color: var(--siteBackground);
     color: white;
@@ -33,8 +35,8 @@ section {
     width: fit-content;
     
     // Font options
-    font-family: --default-header-font, monospace;
-    font-size: 25cqi;
+    font-family: var(--default-header-font), monospace;
+    font-size: 15cqi;
     font-weight: bold;
     white-space: nowrap;
     
@@ -49,7 +51,7 @@ section {
 @media (min-width: 576px) {
     .bigTextBase {
         width: fit-content;
-        font-size: 15cqi;
+        font-size: 12cqi;
     }
 }
 

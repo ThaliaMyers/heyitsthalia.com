@@ -1,9 +1,9 @@
-import '../../DefaultStyles/TextStyles.module.scss'
+import '../../../GlobalStyles/TextStyles.module.scss'
 import styles from './Homepage.module.scss'
 import Interests from "./InterestsSection/Interests.jsx";
 import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
-import {calculateAge} from "../../Components/Helpers/CalculateAge.tsx";
-import {getArticle} from "../../Components/Helpers/GetNumArticle.tsx";
+import {calculateAge} from "../../../Components/Helpers/CalculateAge.tsx";
+import {getArticle} from "../../../Components/Helpers/GetNumArticle.tsx";
 import Footer from "@/Components/UIComponents/PageSections/Footer/Footer.tsx";
 import {useEffect, useState} from "react";
 
@@ -25,10 +25,9 @@ export default function Homepage() {
             } bigText={
                 "Thalia"
             } smallText={
-                `I am ${article} ${age} year old developer/designer/source of chaos.\n` +
-                "Technology is the creative manifestation of the jumble of\n" +
-                "ideas I call my brain. Oh, and I'm also probably one of the\n" +
-                "biggest nerds you'll ever meet."
+                "Welcome to my portfolio! " +
+                "I am a developer, designer, and photographer studying Interactive Arts & Technology at SFU. " +
+                "Enjoy this collection of creative/weird/nerdy things I've made."
             } />
             
             <hr />

@@ -15,7 +15,7 @@
 // Middle Header Text
 .middleText {
     display: block;
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
     font-weight: 500;
     font-size: 6vw;
     line-height: 0.8;
@@ -30,7 +30,7 @@
 // Small Header Text
 .smallText {
     display: block;
-    font-family: --default-font, monospace;
+    font-family: var(--default-font), monospace;
     font-weight: 600;
     font-size: 120%;
     width: 90%;

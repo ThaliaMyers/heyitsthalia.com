@@ -1,6 +1,6 @@
 import styles from './ContactDetails.module.scss'
 import GradientTextHeader
-    from "../../../Components/UIComponents/TextComponents/GradientTextHeader/GradientTextHeader.tsx";
+    from "../../../../Components/UIComponents/TextComponents/GradientTextHeader/GradientTextHeader.tsx";
 
 export default function ContactDetails() {
     return (

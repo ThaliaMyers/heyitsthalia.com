@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db, storage } from '@/firebase.js';
 import { ref, getDownloadURL } from "firebase/storage";
-import GradientTextHeader from "../../../Components/UIComponents/TextComponents/GradientTextHeader/GradientTextHeader.tsx";
+import GradientTextHeader from "../../../../Components/UIComponents/TextComponents/GradientTextHeader/GradientTextHeader.tsx";
 import './Interests.scss';
 import {NavLink} from "react-router";
 import {isDevelopment} from "@/Components/Helpers/IsDevelopment.tsx";
@@ -13,6 +13,7 @@ const CATEGORY_ORDER = [
     "Other Technology"
 ];
 
+// TODO: Convert to .tsx
 export default function Interests() {
     const [groupedInterests, setGroupedInterests] = useState([]);
 
@@ -83,7 +84,7 @@ export default function Interests() {
                     <h3 className='interestsSubheaderText'>{category}</h3>
                     <div className='interestsGrid'>
                         {items.map(item => (
-                            <NavLink className='interestCard' to="/contact" style={{ textDecoration: 'none' }}>
+                            <NavLink className='interestCard' to={`/projects/${item.id}`} style={{ textDecoration: 'none' }}>
                                 <div key={item.index} >
                                     {item.imageUrl ? (
                                         <img
