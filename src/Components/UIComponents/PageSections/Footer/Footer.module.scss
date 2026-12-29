@@ -4,38 +4,56 @@ li {
     text-align: right;
 }
 
-hr {
-    display: block;
-    width: 100%;
+.divider {
+    margin-inline: 0;
 }
 
 // A horizontal spacer that takes up all available space in a flexbox
-.horizontalSpacer {
-    margin-left: auto;
-}
+//.horizontalSpacer {
+//    margin-left: auto;
+//}
 
 // Entire footer element 
 .footer {
     position: relative;
     overflow: hidden;
-    height: 50vh;
+    margin-top: 50px;
+    height: 70vh;
     display: flex;
     flex-direction: column;
+}
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footer {
+        height: 50vh;
+    }
 }
 
 // Inner contents of footer
 .footerContainer {
     // Top, Right, Bottom, Left
     margin: 30px 50px 65px 50px;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+            "title" 
+            "nav" 
+            "email" 
+            "copyright";
+    //flex-direction: column;
     flex: 1;
+    //gap: 20px;
 }
 
 // Desktop footer stacking
 @media (min-width: globalVariables.$footerStackHeight) {
     .footerContainer {
-        flex-direction: row;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: 
+            "title nav" 
+            "copyright email";
+        //flex-direction: row;
     }
 }
 
@@ -57,12 +75,15 @@ hr {
 }
 
 .footerTitleText {
-    display: block;
+    grid-area: title;
+    //text-align: center;
 }
 
 // Footer list
 .footerList {
-    margin-left: 0;
+    grid-area: nav;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: end;
@@ -73,12 +94,25 @@ hr {
 // Item in footer navigation list
 .footerListItem a {
     font-family: globalVariables.$defaultHeaderFont;
-    font-size: 2.5rem;
+    font-size: 4vh;
     font-weight: bold;
     text-decoration: none;
     color: globalVariables.$defaultFontColor;
     transition: opacity 200ms ease;
 }
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerList {
+        align-items: end;
+    }
+    
+    .footerListItem a {
+        font-size: 2.5rem;
+    }
+}
+
+
+
 
 .footerListItem a:hover {
     opacity: 0.6;
@@ -88,20 +122,38 @@ hr {
     color: globalVariables.$defaultFontColor;
     font-family: globalVariables.$defaultFont;
     font-weight: normal;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     text-decoration: none;
 }
 
 .footerEmail {
-    display: block;
-    margin: auto 0 0;
-    text-align: right;
+    grid-area: email;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
 }
 
 .footerCopyright {
-    display: block;
-    margin: auto 0 0;
-    text-align: left;
+    grid-area: copyright;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+}
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerSmallText {
+        font-size: 1.5rem;
+    }
+    
+    .footerEmail {
+        align-self: end;
+        justify-self: end;
+    }
+    
+    .footerCopyright {
+        align-self: end;
+        justify-self: start;
+    }
 }
 
 .footerGrid {

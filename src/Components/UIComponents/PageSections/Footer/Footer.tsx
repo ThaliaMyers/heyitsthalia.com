@@ -11,22 +11,22 @@ export default function Footer() {
                     <BlueprintGridBottom />
                 </div>
                 
-                <hr />
+                <hr className={styles.divider} />
                 
                 <div className={styles.footerContainer}>
-                    <div className={`${styles.footerBox} ${styles.leftBox}`}>
+                    {/*<div className={`${styles.footerBox} ${styles.leftBox}`}>*/}
                         <div className={styles.footerTitleText}>
-                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(30px, 8vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(70px, 8vw, 100px)' margin='0' />
                             <br></br>
-                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(30px, 8vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(70px, 8vw, 100px)' margin='0' />
                         </div>
                         
-                        <p className={`${styles.footerSmallText} ${styles.footerCopyright}`}>©{(new Date().getFullYear())} Thalia Myers</p>
-                    </div>
+                        {/*<p className={`${styles.footerSmallText} ${styles.footerCopyright}`}>©{(new Date().getFullYear())} Thalia Myers</p>*/}
+                    {/*</div>*/}
                     
-                    <div className={styles.horizontalSpacer} />
+                    {/*<div className={styles.horizontalSpacer} />*/}
                     
-                    <div className={`${styles.footerBox} ${styles.rightBox}`}>
+                    {/*<div className={`${styles.footerBox} ${styles.rightBox}`}>*/}
                         <ul className={styles.footerList}>
                             <li className={styles.footerListItem}>
                                 <NavLink to="/" viewTransition>Home</NavLink>
@@ -41,9 +41,11 @@ export default function Footer() {
                                 <NavLink to="/contact" viewTransition>Contact</NavLink>
                             </li>
                         </ul>
-                        
+                    
+                    <p className={`${styles.footerSmallText} ${styles.footerCopyright}`}>©{(new Date().getFullYear())} Thalia Myers</p>    
+                    
                         <a href="mailto:contact@heyitsthalia.com" className={`${styles.footerSmallText} ${styles.footerEmail}`}>contact@heyitsthalia.com</a>
-                    </div>
+                    {/*</div>*/}
                 </div>
             </div>
         </>
