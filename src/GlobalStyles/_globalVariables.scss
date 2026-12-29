@@ -1,6 +1,3 @@
-
-$desktopScreenSize: 576px;
-
 // Fonts
 $defaultHeaderFont: 'Roboto Mono', monospace;
 $defaultFont: 'Roboto Mono', monospace;
@@ -16,3 +13,6 @@ $defaultFontColor: #FFFFFF;
 // Cursor Variables
 $cursorCircleSize: 50px;
 $cursorBackdropFilter: invert(1) grayscale(1);
+
+// Screen Sizes
+$desktopScreenSize: 576px;

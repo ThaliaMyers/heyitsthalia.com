@@ -3,7 +3,7 @@
 .interestCard {
     background-color: rgba(85, 86, 104, 0.5);
     border-radius: 30px;
-    color: white;
+    color: globalVariables.$defaultFontColor;
     position: relative;
     transition: scale 200ms ease-in-out, background-color 200ms ease-in-out;
     grid-auto-rows: 1fr;

@@ -42,7 +42,7 @@
     font-family: globalVariables.$defaultFont;
     font-weight: bold;
     font-size: 1rem;
-    color: #fff;
+    color: globalVariables.$defaultFontColor;
     letter-spacing: 0.08em;
     user-select: none;
 }

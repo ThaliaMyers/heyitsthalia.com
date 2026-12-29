@@ -52,7 +52,7 @@
     transition-duration: 0.2s;
     transition-timing-function: ease-out;
     
-    color: #fff;
+    color: globalVariables.$defaultFontColor;
     opacity: 0;
     font-family: globalVariables.$defaultFont;
     font-weight: bold;
@@ -77,7 +77,7 @@
     font-family: globalVariables.$defaultFont;
     font-weight: bold;
     font-size: 1rem;
-    color: #fff;
+    color: globalVariables.$defaultFontColor;
     user-select: none;
 }
 
