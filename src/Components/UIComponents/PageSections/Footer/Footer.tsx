@@ -14,7 +14,7 @@ export default function Footer() {
                 <hr />
                 
                 <div className={styles.footerContainer}>
-                    <div className={styles.leftBox}>
+                    <div className={`${styles.footerBox} ${styles.leftBox}`}>
                         <div className={styles.footerTitleText}>
                             <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(30px, 8vw, 100px)' margin='0' />
                             <br></br>
@@ -26,7 +26,7 @@ export default function Footer() {
                     
                     <div className={styles.horizontalSpacer} />
                     
-                    <div className={styles.rightBox}>
+                    <div className={`${styles.footerBox} ${styles.rightBox}`}>
                         <ul className={styles.footerList}>
                             <li className={styles.footerListItem}>
                                 <NavLink to="/" viewTransition>Home</NavLink>

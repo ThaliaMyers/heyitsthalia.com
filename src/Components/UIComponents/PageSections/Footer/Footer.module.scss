@@ -9,6 +9,7 @@ hr {
     width: 100%;
 }
 
+// A horizontal spacer that takes up all available space in a flexbox
 .horizontalSpacer {
     margin-left: auto;
 }
@@ -24,7 +25,6 @@ hr {
 
 // Inner contents of footer
 .footerContainer {
-    //margin: 50px;
     // Top, Right, Bottom, Left
     margin: 30px 50px 65px 50px;
     display: flex;
@@ -32,30 +32,32 @@ hr {
     flex: 1;
 }
 
-// TODO: Work on mobile footer variants
-@media (min-width: globalVariables.$desktopScreenSize) {
+// Desktop footer stacking
+@media (min-width: globalVariables.$footerStackHeight) {
     .footerContainer {
         flex-direction: row;
     }
 }
 
-.leftBox {
+// Shared styles across left and right box
+.footerBox {
     height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: start;
 }
 
-.footerTitleText {
-    display: block;
+// Container for footer left half
+.leftBox {
+    align-items: start;
 }
 
 // Container for footer right half
 .rightBox {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
     align-items: end;
+}
+
+.footerTitleText {
+    display: block;
 }
 
 // Footer list
