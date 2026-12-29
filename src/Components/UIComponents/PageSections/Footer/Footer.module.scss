@@ -4,28 +4,46 @@ li {
     text-align: right;
 }
 
+hr {
+    display: block;
+    width: 100%;
+}
+
 .horizontalSpacer {
     margin-left: auto;
 }
 
 // Entire footer element 
 .footer {
-    margin-top: 50px;
-    height: 40vh;
+    position: relative;
+    overflow: hidden;
+    height: 50vh;
     display: flex;
     flex-direction: column;
 }
 
 // Inner contents of footer
 .footerContainer {
-    margin: 50px;
+    //margin: 50px;
+    // Top, Right, Bottom, Left
+    margin: 30px 50px 65px 50px;
     display: flex;
+    flex-direction: column;
     flex: 1;
 }
 
+// TODO: Work on mobile footer variants
+@media (min-width: globalVariables.$desktopScreenSize) {
+    .footerContainer {
+        flex-direction: row;
+    }
+}
+
 .leftBox {
+    height: 100%;
     display: flex;
     flex-direction: column;
+    align-items: start;
 }
 
 .footerTitleText {
@@ -42,14 +60,18 @@ li {
 
 // Footer list
 .footerList {
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
     align-items: end;
     list-style: none;
+    gap: 20px;
 }
 
 // Item in footer navigation list
 .footerListItem a {
     font-family: globalVariables.$defaultHeaderFont;
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: bold;
     text-decoration: none;
     color: globalVariables.$defaultFontColor;
@@ -64,16 +86,29 @@ li {
     color: globalVariables.$defaultFontColor;
     font-family: globalVariables.$defaultFont;
     font-weight: normal;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     text-decoration: none;
 }
 
 .footerEmail {
+    display: block;
+    margin: auto 0 0;
     text-align: right;
 }
 
 .footerCopyright {
     display: block;
-    margin-top: auto;
+    margin: auto 0 0;
     text-align: left;
+}
+
+.footerGrid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    transform: translateY(30%);
+    pointer-events: none;
+    z-index: 0;
 }

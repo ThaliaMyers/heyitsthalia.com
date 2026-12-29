@@ -1,7 +1,10 @@
+@use "globalVariables";
+
 .blueprintGrid {
     position: absolute;
     inset: 0;
     background-color: transparent;
+    // Draws gradient lines
     background-image:
             linear-gradient(to right, #C0ADFD80 2px, transparent 2px),
             linear-gradient(to bottom, #C0ADFD80 2px, transparent 2px);

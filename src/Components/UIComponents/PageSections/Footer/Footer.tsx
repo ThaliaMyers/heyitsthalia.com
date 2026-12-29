@@ -1,18 +1,24 @@
 import styles from "./Footer.module.scss"
 import GradientTextHeader from "../../TextComponents/GradientTextHeader/GradientTextHeader.tsx";
 import {NavLink} from "react-router";
+import BlueprintGridBottom from "@/Components/UIComponents/BlueprintGrid/BottomGrid/BlueprintGridBottom.tsx";
 
 export default function Footer() {
     return (
         <>
             <div className={styles.footer}>
+                <div className={styles.footerGrid}>
+                    <BlueprintGridBottom />
+                </div>
+                
                 <hr />
+                
                 <div className={styles.footerContainer}>
                     <div className={styles.leftBox}>
                         <div className={styles.footerTitleText}>
-                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(30px, 5vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(30px, 8vw, 100px)' margin='0' />
                             <br></br>
-                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(30px, 5vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(30px, 8vw, 100px)' margin='0' />
                         </div>
                         
                         <p className={`${styles.footerSmallText} ${styles.footerCopyright}`}>©{(new Date().getFullYear())} Thalia Myers</p>
