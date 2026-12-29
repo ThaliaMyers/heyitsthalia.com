@@ -1,15 +1,17 @@
+@use "globalVariables";
+
 .contactDetailsSection {
-    margin: var(--website-margins);
+    margin: globalVariables.$websiteMargins;
 }
 
 .emailLink {
     display: flex;
-    color: var(--default-font-color);
-    font-family: var(--default-font), monospace;
+    color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
 }
 
 .emailCaption {
     display: flex;
-    color: var(--default-font-color);
-    font-family: var(--default-font), monospace;
+    color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
 }

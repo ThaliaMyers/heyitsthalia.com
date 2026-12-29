@@ -1,3 +1,5 @@
+@use "globalVariables";
+
 .headerParent {
     position: relative;
     min-height: calc(100vh - 20px);
@@ -15,13 +17,13 @@
 // Middle Header Text
 .middleText {
     display: block;
-    font-family: var(--default-header-font), monospace;
+    font-family: globalVariables.$defaultHeaderFont;
     font-weight: 500;
     font-size: 6vw;
     line-height: 0.8;
 }
 
-@media (min-width: 576px) {
+@media (min-width: globalVariables.$desktopScreenSize) {
     .middleText {
         font-size: 4vw;
     }
@@ -30,13 +32,13 @@
 // Small Header Text
 .smallText {
     display: block;
-    font-family: var(--default-font), monospace;
+    font-family: globalVariables.$defaultFont;
     font-weight: 600;
     font-size: 120%;
     width: 90%;
 }
 
-@media (min-width: 576px) {
+@media (min-width: globalVariables.$desktopScreenSize) {
     .smallText {
         width: 50%;
     }

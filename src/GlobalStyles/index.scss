@@ -1,3 +1,5 @@
+@use "globalVariables";
+
 hr {
     color: #C0ADFD80;
 }
@@ -8,6 +10,6 @@ hr {
 body {
     background-color: #363747;
     margin: 0;
-    font-family: var(--default-header-font), monospace;
+    font-family: globalVariables.$defaultHeaderFont;
 }
 

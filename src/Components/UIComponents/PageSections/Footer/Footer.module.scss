@@ -1,17 +1,46 @@
+@use "globalVariables";
+
 li {
     text-align: right;
 }
 
-// Container for the whole footer component
+.horizontalSpacer {
+    margin-left: auto;
+}
+
+// Entire footer element 
 .footer {
     margin-top: 50px;
+    height: 40vh;
+    display: flex;
+    flex-direction: column;
+}
+
+// Inner contents of footer
+.footerContainer {
+    margin: 50px;
+    display: flex;
+    flex: 1;
+}
+
+.leftBox {
+    display: flex;
+    flex-direction: column;
 }
 
 .footerTitleText {
-    margin: 50px;
+    display: block;
 }
 
-// Container for footer navigation list
+// Container for footer right half
+.rightBox {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+// Footer list
 .footerList {
     align-items: end;
     list-style: none;
@@ -19,7 +48,7 @@ li {
 
 // Item in footer navigation list
 .footerListItem a {
-    font-family: var(--default-header-font), monospace;
+    font-family: globalVariables.$defaultHeaderFont;
     font-size: 3rem;
     font-weight: bold;
     text-decoration: none;
@@ -29,4 +58,22 @@ li {
 
 .footerListItem a:hover {
     opacity: 0.6;
+}
+
+.footerSmallText {
+    color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
+    font-weight: normal;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.footerEmail {
+    text-align: right;
+}
+
+.footerCopyright {
+    display: block;
+    margin-top: auto;
+    text-align: left;
 }

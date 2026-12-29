@@ -10,8 +10,6 @@ interface GradientTextHeaderProps {
 export default function GradientTextHeader(props: GradientTextHeaderProps) {
     const TagName = props.tagType
     return (
-        <>
-            <TagName className={styles.gradientHeader} style={{ fontSize: props.textSize, margin: props.margin }}>{props.text}</TagName>
-        </>
+        <TagName className={styles.gradientHeader} style={{ fontSize: props.textSize, margin: props.margin }}>{props.text}</TagName>
     )
 }

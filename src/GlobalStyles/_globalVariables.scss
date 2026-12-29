@@ -1,1 +1,18 @@
 
+$desktopScreenSize: 576px;
+
+// Fonts
+$defaultHeaderFont: 'Roboto Mono', monospace;
+$defaultFont: 'Roboto Mono', monospace;
+$websiteMargins: 25px;
+
+// Website Colours
+$siteBackground: #363747;
+$textGradientStart: #77A3F9;
+$textGradientEnd: #C0ADFD;
+$textGradient: linear-gradient(to right, $textGradientStart, $textGradientEnd);
+$defaultFontColor: #FFFFFF;
+
+// Cursor Variables
+$cursorCircleSize: 50px;
+$cursorBackdropFilter: invert(1) grayscale(1);

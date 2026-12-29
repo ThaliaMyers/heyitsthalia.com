@@ -1,6 +1,6 @@
 import { StrictMode} from 'react'
 import { createRoot } from 'react-dom/client'
-import './GlobalStyles/index.css'
+import './GlobalStyles/index.scss'
 import './GlobalStyles/variables.css'
 import CoreLayout from "./Pages/CoreLayout.tsx";
 
