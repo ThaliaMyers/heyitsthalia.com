@@ -1,13 +1,19 @@
 @use "globalVariables";
 
 body {
-    background-color: globalVariables.$siteBackground;
-    font-family: globalVariables.$defaultHeaderFont;
+    // -- Spacing --
     margin: 0;
+
+    // -- Text --
+    font-family: globalVariables.$defaultHeaderFont;
+
+    // -- Background --
+    background-color: globalVariables.$siteBackground;
 }
 
 // Globally set divider colour
 hr {
     color: globalVariables.$textGradientEnd;
+
     opacity: 50%;
 }

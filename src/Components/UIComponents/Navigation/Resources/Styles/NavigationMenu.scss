@@ -5,30 +5,42 @@
 
 // Menu Button
 .hamburger {
-    //position: fixed;
+    // -- Layout --
+    display: flex;
     top: 20px;
     right: 20px;
     z-index: 100;
-    height: variables.$menuPillHeight;
-    // Capsule Shape
-    box-sizing: border-box;
-    display: flex;
     align-items: center;
     gap: 8px;
+
+    // -- Size --
+    box-sizing: border-box;
+    height: variables.$menuPillHeight;
+
+    // -- Spacing --
     padding: 12px 20px 12px 20px;
-    border-radius: 999px;
+
+    // -- Border --
     border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+
+    // -- Background --
     background-color: #00000080;
     backdrop-filter: blur(variables.$menuButtonBlur);
+
+    // -- Interaction --
+    cursor: pointer;
+
+    // -- Animation --
     transition-property: opacity, filter, background-color;
     transition-duration: 0.2s;
     transition-timing-function: linear;
-    cursor: pointer;
 }
 
 .hamburger:hover {
-    opacity: 1;
     background-color: rgba(255, 255, 255, 0.1);
+
+    opacity: 1;
 }
 
 .hamburger-box {
@@ -44,8 +56,13 @@
 }
 
 // General (non-collapse) bar spacing
-.hamburger-inner::before { top: -9px; }
-.hamburger-inner::after  { bottom: -9px; }
+.hamburger-inner::before {
+    top: -9px;
+}
+
+.hamburger-inner::after {
+    bottom: -9px;
+}
 
 // Collapse variant: inner sits at bottom, after/before sit above it
 .hamburger--collapse .hamburger-inner::after {

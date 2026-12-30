@@ -10,7 +10,6 @@ export default function PhotographyPage() {
     
     return (
         <>
-            {/*TODO: Replace with custom header design as seen in Figma*/}
             <GenericHeader middleText={
                 ""
             } bigText={
@@ -27,11 +26,10 @@ export default function PhotographyPage() {
             <p className={styles.photographyDescription}>
                 All of my photos are under the Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) license.
             </p>
-
-            {/*<GradientTextHeader text={"Albums"} textSize={} tagType={} />*/}
+            
             <GradientTextHeader tagType='h2' text='Albums' textSize='clamp(30px, 5vw, 100px)' margin="0px" />
                 
-            <div>
+            <div className={styles.albumsGrid}>
                 {albums.map(album => (
                     <div key={album.id}>
                         <h2>{album.title}</h2>

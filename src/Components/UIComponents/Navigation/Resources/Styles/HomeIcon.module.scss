@@ -2,27 +2,40 @@
 
 // Home Icon
 .homeIcon {
-    z-index: 100;
-    width: variables.$menuPillHeight;
-    height: variables.$menuPillHeight;
-    // Circle Shape
-    box-sizing: border-box;
+    // -- Layout --
     display: flex;
+    z-index: 100;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
+    // -- Size --
+    box-sizing: border-box;
+    width: variables.$menuPillHeight;
+    height: variables.$menuPillHeight;
+
+    // -- Spacing --
     padding: 12px 12px 12px 12px;
-    border-radius: 999px;
+
+    // -- Border --
     border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+
+    // -- Background --
     background-color: #00000080;
     backdrop-filter: blur(variables.$menuButtonBlur);
+
+    // -- Interaction --
+    cursor: pointer;
+
+    // -- Animation --
     transition-property: opacity, filter, background-color;
     transition-duration: 0.2s;
     transition-timing-function: linear;
-    cursor: pointer;
 }
 
 .homeIcon:hover {
-    opacity: 1;
     background-color: rgba(255, 255, 255, 0.1);
+
+    opacity: 1;
 }

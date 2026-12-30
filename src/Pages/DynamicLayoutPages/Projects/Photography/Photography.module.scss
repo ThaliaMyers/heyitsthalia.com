@@ -1,14 +1,22 @@
 @use "globalVariables";
 
 .photographyDescription {
+    // -- Spacing --
     margin-top: 50px;
-    margin-inline: globalVariables.$websiteMargins;
-    
+
+    // -- Text --
     font-size: 1.2rem;
+
+    // -- Other --
+    margin-inline: globalVariables.$websiteMargins;
 }
 
 @media (min-width: globalVariables.$desktopScreenSize) {
     .photographyDescription {
         font-size: 1.3rem;
     }
+}
+
+.albumsGrid {
+    margin: globalVariables.$websiteMargins;
 }

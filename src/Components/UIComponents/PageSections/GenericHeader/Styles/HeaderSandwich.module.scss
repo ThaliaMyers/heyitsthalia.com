@@ -1,25 +1,28 @@
 @use "globalVariables";
 
 .headerParent {
-    position: relative;
-    min-height: calc(100vh - 20px);
     display: flex;
+    position: relative;
     align-items: center;
+
+    min-height: calc(100vh - 20px);
 }
 
 .bigText {
-    line-height: 0.8;
+    margin: 0;
     padding-top: 0.15em;
     padding-bottom: 0.15em;
-    margin: 0;
+
+    line-height: 0.8;
 }
 
 // Middle Header Text
 .middleText {
     display: block;
+
     font-family: globalVariables.$defaultHeaderFont;
-    font-weight: 500;
     font-size: 6vw;
+    font-weight: 500;
     line-height: 0.8;
 }
 
@@ -31,11 +34,16 @@
 
 // Small Header Text
 .smallText {
+    // -- Layout --
     display: block;
-    font-family: globalVariables.$defaultFont;
-    font-weight: 600;
-    font-size: 120%;
+
+    // -- Size --
     width: 90%;
+
+    // -- Text --
+    font-family: globalVariables.$defaultFont;
+    font-size: 120%;
+    font-weight: 600;
 }
 
 @media (min-width: globalVariables.$desktopScreenSize) {

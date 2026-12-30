@@ -1,16 +1,28 @@
 @use "globalVariables";
 
 .interestCard {
-    background-color: rgba(85, 86, 104, 0.5);
-    border-radius: 30px;
-    color: globalVariables.$defaultFontColor;
+    // -- Layout --
     position: relative;
+
+    // -- Text --
+    color: globalVariables.$defaultFontColor;
+
+    // -- Border --
+    border-radius: 30px;
+
+    // -- Background --
+    background-color: rgba(85, 86, 104, 0.5);
+
+    // -- Animation --
     transition: scale 200ms ease-in-out, background-color 200ms ease-in-out;
+
+    // -- Other --
     grid-auto-rows: 1fr;
 }
 
 .interestCard:hover {
     background-color: rgb(117 118 142 / 0.7);
+
     scale: 101%;
 }
 
@@ -24,6 +36,17 @@
 }
 
 .interestCard::before {
+    // -- Layout --
+    position: absolute;
+    inset: 0;
+
+    // -- Spacing --
+    padding: 1px;
+
+    // -- Border --
+    border-radius: 30px;
+
+    // -- Background --
     background: linear-gradient(
             to bottom right,
             rgba(255, 255, 255, 0.4),
@@ -31,19 +54,21 @@
             transparent 60%,
             rgba(255, 255, 255, 0.4)
     );
-    border-radius: 30px;
-    content: '';
-    inset: 0;
     -webkit-mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
     -webkit-mask-composite: destination-out;
     mask-composite: exclude;
-    padding: 1px;
-    position: absolute;
+
+    // -- Animation --
     transition: all 200ms ease-in-out;
+
+    // -- Other --
+    content: '';
 }
 
 .interestCard:hover::before {
+    padding: 1.5px;
+
     background: linear-gradient(
             to bottom right,
             rgba(255, 255, 255, 0.6),
@@ -51,7 +76,6 @@
             transparent 60%,
             rgba(255, 255, 255, 0.6)
     );
-    padding: 1.5px;
 }
 
 
@@ -66,18 +90,38 @@
 }
 
 .interestTag {
-    background: rgba(85, 86, 104, 0.8);
-    border-radius: 30px;
+    // -- Layout --
+    position: relative;
+
+    // -- Spacing --
+    margin-left: 5px;
+    padding: 8px;
+
+    // -- Text --
     color: globalVariables.$defaultFontColor;
     font-family: globalVariables.$defaultFont;
     font-size: 0.8em;
     font-weight: bold;
-    margin-left: 5px;
-    padding: 8px;
-    position: relative;
+
+    // -- Border --
+    border-radius: 30px;
+
+    // -- Background --
+    background: rgba(85, 86, 104, 0.8);
 }
 
 .interestTag::before {
+    // -- Layout --
+    position: absolute;
+    inset: 0;
+
+    // -- Spacing --
+    padding: 1px;
+
+    // -- Border --
+    border-radius: 30px;
+
+    // -- Background --
     background: linear-gradient(
             to bottom right,
             rgba(255, 255, 255, 0.4),
@@ -85,20 +129,18 @@
             transparent 60%,
             rgba(255, 255, 255, 0.4)
     );
-    border-radius: 30px;
-    content: '';
-    inset: 0;
     -webkit-mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
     -webkit-mask-composite: destination-out;
     mask-composite: exclude;
-    padding: 1px;
-    position: absolute;
+
+    // -- Other --
+    content: '';
 }
 
 .myInterests {
-    margin-left: globalVariables.$websiteMargins;
     margin-right: globalVariables.$websiteMargins;
+    margin-left: globalVariables.$websiteMargins;
 }
 
 .myInterestsHeader {
@@ -111,8 +153,9 @@
 
 .interestsGrid {
     display: grid;
-    gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+    gap: 1rem;
+
     grid-auto-rows: 1fr;
 }
 
