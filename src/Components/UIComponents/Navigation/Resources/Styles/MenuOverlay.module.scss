@@ -104,7 +104,8 @@
     opacity: 0.6;
 }
 
-.navMenu a.active {
+// Global prevents module.scss from renaming .active when compiled
+.navMenu a:global(.active) {
     color: globalVariables.$defaultFontColor;
 }
 
