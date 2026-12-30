@@ -16,9 +16,9 @@ export default function Footer() {
                 <div className={styles.footerContainer}>
                     {/*<div className={`${styles.footerBox} ${styles.leftBox}`}>*/}
                         <div className={styles.footerTitleText}>
-                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(70px, 8vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="Where to" textSize='clamp(50px, 8vw, 100px)' margin='0' />
                             <br></br>
-                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(70px, 8vw, 100px)' margin='0' />
+                            <GradientTextHeader tagType='h3' text="next?" textSize='clamp(50px, 8vw, 100px)' margin='0' />
                         </div>
                         
                         {/*<p className={`${styles.footerSmallText} ${styles.footerCopyright}`}>©{(new Date().getFullYear())} Thalia Myers</p>*/}
