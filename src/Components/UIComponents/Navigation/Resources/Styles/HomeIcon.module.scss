@@ -29,7 +29,7 @@
     cursor: pointer;
 
     // -- Animation --
-    // -- Animation --transition-property: opacity, filter, background-color;
+    transition-property: opacity, filter, background-color;
     transition-duration: 0.2s;
     transition-timing-function: linear;
 }
