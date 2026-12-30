@@ -7,3 +7,13 @@ You are welcome to use whatever parts of my code you feel like for your own proj
 
 ## Database Info I Guess
 All data is stored in Firebase Firestore.
+
+# Hey there,
+welcome to the code for my website!
+
+This project is built in React with TypeScript and SCSS as the primary languages.
+
+You are welcome to use my code for your own projects if you want. I don't really care.
+
+## Database Info
+My website database uses Firebase Firestore to store all content.
