@@ -1,0 +1,64 @@
+@use "globalVariables";
+
+body {
+    background-color: var(--siteBackground);
+    color: white;
+}
+
+.headerContainer {
+}
+
+.headerSection {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: var(--website-margins);
+}
+
+section {
+    container-type: inline-size;
+}
+
+/*
+  ______          __     _____ __        __
+ /_  __/__  _  __/ /_   / ___// /___  __/ /__  _____
+  / / / _ \| |/_/ __/   \__ \/ __/ / / / / _ \/ ___/
+ / / /  __/>  </ /_    ___/ / /_/ /_/ / /  __(__  )
+/_/  \___/_/|_|\__/   /____/\__/\__, /_/\___/____/
+                               /____/
+*/
+
+// Base style for large header text
+.bigTextBase {
+    // Display mode
+    display: inline-block;
+    width: fit-content;
+    
+    // Font options
+    font-family: var(--default-header-font), monospace;
+    font-size: 15cqi;
+    font-weight: bold;
+    white-space: nowrap;
+    
+    // Gradient fill
+    background-image: var(--text-gradient);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+// Handle larger screens
+@media (min-width: 576px) {
+    .bigTextBase {
+        width: fit-content;
+        font-size: 12cqi;
+    }
+}
+
+
+
+// All Header Text Styles
+.headerTextComponent {
+    position: relative;
+    z-index: 1;
+}

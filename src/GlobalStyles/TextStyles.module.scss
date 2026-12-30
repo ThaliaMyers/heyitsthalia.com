@@ -3,7 +3,7 @@
     width: fit-content;
     font-size: 25cqi;
     white-space: nowrap;
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
     font-weight: bold;
     background-image: var(--text-gradient);
     color: transparent;
@@ -24,7 +24,7 @@
 
 .nameSubtitle {
     display: block;
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
     font-weight: 500;
     font-size: 6vw;
     line-height: 0.8;
@@ -39,7 +39,7 @@
 
 .aboutMe {
     display: block;
-    font-family: --default-font, monospace;
+    font-family: var(--default-font), monospace;
     font-weight: 600;
     font-size: 120%;
     width: 90%;

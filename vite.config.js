@@ -13,5 +13,12 @@ export default defineConfig({
         alias: {
             '@': path.resolve(import.meta.dirname, './src'),
         }
+    },
+    css: {
+        preprocessorOptions: {
+            scss: {
+                loadPaths: [path.resolve(import.meta.dirname, 'src/GlobalStyles')],
+            }
+        }
     }
 })

@@ -1,9 +1,10 @@
 import { StrictMode} from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import './variables.css'
+import './GlobalStyles/index.css'
+import './GlobalStyles/variables.css'
 import CoreLayout from "./Pages/CoreLayout.tsx";
 
+// TODO: Convert to .tsx file
 createRoot(document.getElementById('root')).render(
   <StrictMode>
       <CoreLayout />

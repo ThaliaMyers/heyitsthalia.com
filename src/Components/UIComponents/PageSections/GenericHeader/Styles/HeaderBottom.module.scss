@@ -1,0 +1,26 @@
+.headerParent {
+    position: relative;
+    min-height: 65vh;
+    display: flex;
+    align-items: flex-end;
+    overflow-y: visible;
+}
+
+.headerSection {
+    margin-bottom: 0;
+}
+
+.bigText {
+    padding-top: 0.15em;
+    text-box: trim-end text alphabetic;
+    padding-bottom: 0.25em;
+    margin: 0 0 -0.25em;
+    position: relative;
+    z-index: 1;
+}
+
+
+
+.divider {
+    margin-top: 0;
+}

@@ -1,17 +1,20 @@
+// Style Imports
 import styles from "./CoreLayout.module.scss";
+// Library Imports
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
-import CustomCursor from "../Components/UIComponents/CustomCursor/CustomCursor.tsx";
-import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.js";
-import ScrollToTop from "../Components/Helpers/ScrollManagement/ScrollToTop/ScrollToTop.tsx";
-import Homepage from "./Homepage/Homepage.tsx";
-import Contact from "./Contact/Contact.tsx";
-import AboutMe from "./About/AboutMe.tsx";
-import {createContext, useContext, useState} from "react";
+// Class Imports
 import {MenuIsClosingProvider} from "../Components/UIComponents/Navigation/ContextProviders/MenuIsClosingContext.tsx";
 import {MenuExpandedProvider} from "../Components/UIComponents/Navigation/ContextProviders/MenuExpandedProvider.tsx";
-import PhotographyPage from "@/Pages/Projects/Photography/Photography.tsx";
-import ProjectsPage from "@/Pages/Projects/Projects.tsx";
-import {GenericProjectService} from "@/Firebase/Database/GenericProject/GenericProjectService.ts";
+// File Imports
+import CustomCursor from "../Components/UIComponents/CustomCursor/CustomCursor.tsx";
+import NavigationMenu from "../Components/UIComponents/Navigation/NavigationMenu.tsx";
+import ScrollToTop from "../Components/Helpers/ScrollManagement/ScrollToTop/ScrollToTop.tsx";
+import Homepage from "@/Pages/StaticLayoutPages/Homepage/Homepage.tsx";
+import Contact from "@/Pages/StaticLayoutPages/Contact/Contact.tsx";
+import AboutMe from "@/Pages/StaticLayoutPages/About/AboutMe.tsx";
+import PhotographyPage from "@/Pages/DynamicLayoutPages/Projects/Photography/Photography.tsx";
+import ProjectsPage from "@/Pages/DynamicLayoutPages/Projects/Projects.tsx";
+import PageNotFound from "@/Pages/StaticLayoutPages/404PageNotFound/PageNotFound.tsx";
 
 export default function CoreLayout() {
     return (
@@ -31,6 +34,12 @@ export default function CoreLayout() {
                             {/*Projects Pages*/}
                             <Route path="/projects" element={<ProjectsPage />}/>
                             <Route path="/projects/photography" element={<PhotographyPage />}/>
+                            
+                            {/*Dynamic Project Links*/}
+                            <Route path="/projects/*" element={<PageNotFound />}/>
+                            
+                            {/*TODO: Program 404 page*/}
+                            <Route path="*" element={<PageNotFound />}/>
                         </Routes>
                     </BrowserRouter>
                     <CustomCursor />

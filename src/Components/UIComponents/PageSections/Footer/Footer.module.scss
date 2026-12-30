@@ -19,7 +19,7 @@ li {
 
 // Item in footer navigation list
 .footerListItem a {
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
     font-size: 3rem;
     font-weight: bold;
     text-decoration: none;

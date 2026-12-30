@@ -1,7 +1,7 @@
 import {db} from "@/firebase.js";
 import { collection, getDocs, query } from "firebase/firestore";
 import {isDevelopment} from "@/Components/Helpers/IsDevelopment.tsx";
-import type {GenericProject} from "@/Firebase/Database/GenericProject/GenericProject.ts";
+import type {GenericProject} from "@/Components/Helpers/Firebase/Firestore/GenericProject/GenericProject.ts";
 import {createContext, useContext, useEffect, useState} from "react";
 
 

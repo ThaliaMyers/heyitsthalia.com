@@ -1,6 +1,6 @@
 .gradientHeader {
     display: inline-block;
-    font-family: --default-header-font, monospace;
+    font-family: var(--default-header-font), monospace;
     background-image: var(--text-gradient);
     color: transparent;
     background-clip: text;

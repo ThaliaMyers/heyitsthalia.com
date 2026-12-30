@@ -1,22 +1,25 @@
 // CSS Imports
-import '@/Components/UIComponents/Navigation/Styles/hamburgers.scss'
-import '@/Components/UIComponents/Navigation/Styles/NavigationMenu.scss'
-import homeIconStyles from '@/Components/UIComponents/Navigation/Styles/HomeIcon.module.scss'
-import menuOverlayStyles from '@/Components/UIComponents/Navigation/Styles/MenuOverlay.module.scss'
-import searchBarStyles from '@/Components/UIComponents/Navigation/Styles/SearchBar.module.scss'
+import '@/Components/UIComponents/Navigation/Resources/Styles/hamburgers.scss'
+import '@/Components/UIComponents/Navigation/Resources/Styles/NavigationMenu.scss'
+import homeIconStyles from '@/Components/UIComponents/Navigation/Resources/Styles/HomeIcon.module.scss'
+import menuButtonStyles from '@/Components/UIComponents/Navigation/Resources/Styles/MenuButton.module.scss'
+import menuOverlayStyles from '@/Components/UIComponents/Navigation/Resources/Styles/MenuOverlay.module.scss'
+import searchBarStyles from '@/Components/UIComponents/Navigation/Resources/Styles/SearchBar.module.scss'
 // Library Imports
-import {useEffect } from "react";
+import {useEffect, useState} from "react";
 import { NavLink } from "react-router";
 // Class Imports
 import {useMenuIsClosing} from "./ContextProviders/MenuIsClosingContext.tsx";
 import {useMenuExpanded} from "./ContextProviders/MenuExpandedProvider.tsx";
 // File Imports
-import homeIcon from './Icons/home-icon-image.svg';
-import searchIcon from './Icons/search-icon-image.svg';
+import homeIcon from '@/Components/UIComponents/Navigation/Resources/Icons/home-icon-image.svg';
+import searchIcon from '@/Components/UIComponents/Navigation/Resources/Icons/search-icon-image.svg';
 import githubIcon from "@/Assets/Images/Icons/Socials/github_icon.svg";
 import instagramIcon from "@/Assets/Images/Icons/Socials/instagram_icon.svg";
 import githubIconGradient from "@/Assets/Images/Icons/Socials/github_icon_gradient.svg";
 import instagramIconGradient from "@/Assets/Images/Icons/Socials/instagram_icon_gradient.svg";
+import {useGenericProjectService} from "@/Components/Helpers/Firebase/Firestore/GenericProject/GenericProjectService.ts";
+import type {GenericProject} from "@/Components/Helpers/Firebase/Firestore/GenericProject/GenericProject.ts";
 
 export default function NavigationMenu() {
     // Manages menuExpanded state through provider
@@ -24,29 +27,40 @@ export default function NavigationMenu() {
     // Manages isClosing state through provider
     const [isClosing, setIsClosing] = useMenuIsClosing();
     
+    const [searchText, setSearchText] = useState("");
+    
+    const searchResults: GenericProject[] = useGenericProjectService().filter(
+        p => 
+            p.title.toLowerCase().includes(searchText.toLowerCase()) ||
+            p.subtitle.toLowerCase().includes(searchText.toLowerCase()) ||
+            p.tags.some(tag => tag.toLowerCase().includes(searchText.toLowerCase()))
+    ).sort((a, b) => new Date(b.completedDate).getTime() - new Date(a.completedDate).getTime());
+    
+    const displayedSearchResults: GenericProject[] = searchResults.slice(0, 5);
+    
     // Function run to open menu
-    const openMenu = () => {
+    function openMenu(): void {
         setIsClosing(false);
         setMenu(true);
-    };
+    }
     
     // Function run to close menu
-    const closeMenu = () => {
+    function closeMenu(): void {
         setIsClosing(true);
         setTimeout(() => {
             setMenu(false);
             setIsClosing(false);
         }, 550);
-    };
+    }
     
     // Opens/closes the menu based on its current state
-    const toggleMenu = () => {
+    function toggleMenu(): void {
         if (menuExpanded && !isClosing) {
             closeMenu();
         } else {
             openMenu();
         }
-    };
+    }
     
     // Handle menu open/close keyboard shortcut
     useEffect(() => {
@@ -80,31 +94,46 @@ export default function NavigationMenu() {
     return (
         <>
             <nav>
-                <div className={menuOverlayStyles.navbarContainer}>
+                <div className={menuButtonStyles.navbarContainer}>
                     <NavLink className={homeIconStyles.homeIcon} to="/" onClick={closeMenu}>
                         <img src={homeIcon} alt="Home" />
                     </NavLink>
                     
-                    {/*TODO: Add search bar here*/}
-                    {/*<div className={searchBarStyles.searchContainer}>*/}
-                    {/*    <div className={searchBarStyles.searchContainerItems}>*/}
-                    {/*        <img src={searchIcon} alt="Search Icon" className={searchBarStyles.searchIcon} />*/}
-                    {/*        <input className={searchBarStyles.searchInput} placeholder="Search" />*/}
-                    {/*    </div>*/}
-                    {/*</div>*/}
-                    <label className={searchBarStyles.searchContainer}>
-                        <div className={searchBarStyles.searchContainerItems}>
-                            <img src={searchIcon} alt="" className={searchBarStyles.searchIcon} />
-                            <input
-                                type="search"
-                                aria-label="Search"
-                                className={searchBarStyles.searchInput}
-                                placeholder="Search"
-                            />
+                    <div className={searchBarStyles.searchContainer}>
+                        {/*Search text field*/}
+                        <label className={searchBarStyles.searchFieldContainer}>
+                            <div className={searchBarStyles.searchFieldContainerItems}>
+                                <img src={searchIcon} alt="" className={searchBarStyles.searchIcon} />
+                                <input
+                                    type="search"
+                                    aria-label="Search"
+                                    className={searchBarStyles.searchInput}
+                                    placeholder="Search"
+                                    onChange={(e) => setSearchText(e.target.value)}
+                                />
+                            </div>
+                        </label>
+                        {/*Search results dropdown*/}
+                        <div className={searchBarStyles.searchResults}>
+                            {displayedSearchResults.map(p => (
+                                <NavLink
+                                    className={searchBarStyles.searchResult}
+                                    key={p.id}
+                                    to={"/projects" + p.subpagePath}
+                                    onClick={(e) => {
+                                        // Remove focus so the search collapses on navigation
+                                        e.currentTarget.blur();
+                                        closeMenu();
+                                    }}
+                                    viewTransition
+                                >
+                                    {p.title}
+                                </NavLink>
+                            ))}
                         </div>
-                    </label>
+                    </div>
                     
-                    <div className={menuOverlayStyles.horizontalSpacer} />
+                    <div className={menuButtonStyles.horizontalSpacer} />
                     
                     <button
                         className={`hamburger hamburger--collapse${menuExpanded && !isClosing ? ' is-active' : ''}`}
@@ -114,12 +143,12 @@ export default function NavigationMenu() {
                         <span className="hamburger-box">
                             <span className="hamburger-inner"></span>
                         </span>
-                        <span className={menuOverlayStyles.menuLabelTrack}>
+                        <span className={menuButtonStyles.menuLabelTrack}>
                             {/*<span className={`menu-label-inner${menuExpanded && !isClosing ? ' menu-label-inner--open' : ''}`}>*/}
                             <span
-                                className={`${menuOverlayStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuOverlayStyles['menuLabelInner--open']}` : ''}`}>
-                                <span className={menuOverlayStyles.menuLabelText}>Menu</span>
-                                <span className={menuOverlayStyles.menuLabelText}>Close</span>
+                                className={`${menuButtonStyles['menuLabelInner']}${menuExpanded && !isClosing ? ` ${menuButtonStyles['menuLabelInner--open']}` : ''}`}>
+                                <span className={menuButtonStyles.menuLabelText}>Menu</span>
+                                <span className={menuButtonStyles.menuLabelText}>Close</span>
                             </span>
                         </span>
                     </button>
@@ -146,18 +175,18 @@ export default function NavigationMenu() {
                                 {/*TODO: Add alt text*/}
                                 <div className={menuOverlayStyles.socialsContainer}>
                                     <a href={"https://github.com/ThaliaMyers"} className={"socialsIconLink"}>
-                                        <img src={githubIcon} className={menuOverlayStyles.socialsIcon}/>
+                                        <img src={githubIcon} className={menuOverlayStyles.socialsIcon} alt="Github Icon"/>
                                     </a>
                                     <a href={"https://github.com/ThaliaMyers"} className={"socialsIconLink"}>
-                                        <img src={githubIconGradient} className={menuOverlayStyles.overlaySocialsIcon}/>
+                                        <img src={githubIconGradient} className={menuOverlayStyles.overlaySocialsIcon} alt="Github Icon"/>
                                     </a>
                                 </div>
                                 <div className={menuOverlayStyles.socialsContainer}>
                                     <a href={"https://www.instagram.com/heyitsthaliamyers"} className={"socialsIconLink"}>
-                                        <img src={instagramIcon} className={menuOverlayStyles.socialsIcon}/>
+                                        <img src={instagramIcon} className={menuOverlayStyles.socialsIcon} alt="Instagram Icon"/>
                                     </a>
                                     <a href={"https://www.instagram.com/heyitsthaliamyers"} className={"socialsIconLink"}>
-                                        <img src={instagramIconGradient} className={menuOverlayStyles.overlaySocialsIcon}/>
+                                        <img src={instagramIconGradient} className={menuOverlayStyles.overlaySocialsIcon} alt="Instagram Icon"/>
                                     </a>
                                 </div>
                             </li>

@@ -1,0 +1,43 @@
+.headerParent {
+    position: relative;
+    min-height: calc(100vh - 20px);
+    display: flex;
+    align-items: center;
+}
+
+.bigText {
+    line-height: 0.8;
+    padding-top: 0.15em;
+    padding-bottom: 0.15em;
+    margin: 0;
+}
+
+// Middle Header Text
+.middleText {
+    display: block;
+    font-family: var(--default-header-font), monospace;
+    font-weight: 500;
+    font-size: 6vw;
+    line-height: 0.8;
+}
+
+@media (min-width: 576px) {
+    .middleText {
+        font-size: 4vw;
+    }
+}
+
+// Small Header Text
+.smallText {
+    display: block;
+    font-family: var(--default-font), monospace;
+    font-weight: 600;
+    font-size: 120%;
+    width: 90%;
+}
+
+@media (min-width: 576px) {
+    .smallText {
+        width: 50%;
+    }
+}
