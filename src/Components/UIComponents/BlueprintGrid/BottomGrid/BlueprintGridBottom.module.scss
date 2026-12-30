@@ -1,15 +1,20 @@
 @use "globalVariables";
 
 .blueprintGrid {
+    // -- Layout --
     position: absolute;
     inset: 0;
+
+    // -- Background --
     background-color: transparent;
     // Draws gradient lines
     background-image:
             linear-gradient(to right, #C0ADFD40 2px, transparent 2px),
             linear-gradient(to bottom, #C0ADFD40 2px, transparent 2px);
     background-size: 60px 60px;
-    mask-image: linear-gradient(to bottom, transparent, black);
     -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+    mask-image: linear-gradient(to bottom, transparent, black);
+
+    // -- Animation --
     transition: all 500ms ease-in-out;
 }

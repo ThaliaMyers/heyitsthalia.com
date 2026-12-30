@@ -1,11 +1,16 @@
 @use "globalVariables";
 
 .gradientHeader {
+    // -- Layout --
     display: inline-block;
-    font-family: globalVariables.$defaultHeaderFont;
-    background-image: globalVariables.$textGradient;
+
+    // -- Text --
     color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
+    font-family: globalVariables.$defaultHeaderFont;
     line-height: 1.2;
+
+    // -- Background --
+    background-image: globalVariables.$textGradient;
+    -webkit-background-clip: text;
+    background-clip: text;
 }

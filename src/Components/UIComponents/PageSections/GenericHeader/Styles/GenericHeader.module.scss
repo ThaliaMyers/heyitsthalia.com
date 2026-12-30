@@ -1,17 +1,23 @@
 @use "globalVariables";
 
 body {
-    background-color: globalVariables.$siteBackground;
     color: white;
+
+    background-color: globalVariables.$siteBackground;
 }
 
 .headerContainer {
 }
 
 .headerSection {
+    // -- Layout --
     display: flex;
     flex-direction: column;
+
+    // -- Size --
     width: 100%;
+
+    // -- Spacing --
     margin: globalVariables.$websiteMargins;
 }
 
@@ -30,27 +36,34 @@ section {
 
 // Base style for large header text
 .bigTextBase {
+    // -- Layout --
     // Display mode
     display: inline-block;
+
+    // -- Size --
     width: fit-content;
+
+    // -- Text --
+    color: transparent;
     
     // Font options
     font-family: globalVariables.$defaultHeaderFont;
     font-size: 15cqi;
     font-weight: bold;
     white-space: nowrap;
-    
+
+    // -- Background --
     // Gradient fill
     background-image: globalVariables.$textGradient;
-    color: transparent;
-    background-clip: text;
     -webkit-background-clip: text;
+    background-clip: text;
 }
 
 // Handle larger screens
 @media (min-width: globalVariables.$desktopScreenSize) {
     .bigTextBase {
         width: fit-content;
+
         font-size: 12cqi;
     }
 }

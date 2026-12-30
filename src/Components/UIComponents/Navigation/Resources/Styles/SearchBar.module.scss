@@ -2,42 +2,62 @@
 @use "globalVariables";
 
 .searchFieldContainer {
+    // -- Layout --
     display: flex;
     align-items: center;
-    
-    height: variables.$menuPillHeight;
+
+    // -- Size --
     width: 100%;
     max-width: variables.$menuPillHeight;
+    height: variables.$menuPillHeight;
+
+    // -- Overflow --
     overflow: clip;
-    
-    border-radius: 999px;
+
+    // -- Border --
     border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+
+    // -- Background --
     background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(variables.$menuButtonBlur);
+
+    // -- Interaction --
+    cursor: pointer;
+
+    // -- Animation --
     transition-property: opacity, filter, background-color, border, max-width;
     transition-duration: variables.$hoverTransitionDuration;
     transition-timing-function: ease-in-out;
-    cursor: pointer;
 }
 
 .searchFieldContainer:hover {
-    opacity: 1;
     background-color: rgba(255, 255, 255, 0.1);
+
+    opacity: 1;
 }
 
 .searchFieldContainer:focus-within {
+    // -- Size --
     max-width: 300px;
-    background-color: rgba(255, 255, 255, 0.05);
+
+    // -- Border --
     border: 1px solid rgba(255, 255, 255, 0.35);
+
+    // -- Background --
+    background-color: rgba(255, 255, 255, 0.05);
+
+    // -- Interaction --
     cursor: text;
 }
 
 .searchFieldContainerItems {
-    padding-left: 15px;
-    padding-right: 15px;
     display: flex;
     align-items: center;
     gap: 12px;
+
+    padding-right: 15px;
+    padding-left: 15px;
 }
 
 .searchIcon {
@@ -45,18 +65,28 @@
 }
 
 .searchInput {
+    // -- Size --
     box-sizing: border-box;
+
+    // -- Text --
+    color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
+    font-size: 1rem;
+    font-weight: bold;
+
+    // -- Border --
     border: none;
+
+    // -- Background --
     background-color: transparent;
+
+    // -- Visibility --
+    opacity: 0;
+
+    // -- Animation --
     transition-property: max-width;
     transition-duration: 0.2s;
     transition-timing-function: ease-out;
-    
-    color: globalVariables.$defaultFontColor;
-    opacity: 0;
-    font-family: globalVariables.$defaultFont;
-    font-weight: bold;
-    font-size: 1rem;
 }
 
 .searchInput:focus {
@@ -65,27 +95,40 @@
 
 .searchInput:focus {
     max-width: 325px;
+
     outline: none;
 }
 
 .searchInput::placeholder {
-    height: 1.4em;
-    flex-shrink: 0;
+    // -- Layout --
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: flex-end;
-    font-family: globalVariables.$defaultFont;
-    font-weight: bold;
-    font-size: 1rem;
+
+    // -- Size --
+    height: 1.4em;
+
+    // -- Text --
     color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
+    font-size: 1rem;
+    font-weight: bold;
+
+    // -- Interaction --
     user-select: none;
 }
 
 .searchResults {
+    // -- Layout --
     display: flex;
     flex-direction: column;
-    border-radius: variables.$menuPillHeight/2;
+
+    // -- Border --
     border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: variables.$menuPillHeight/2;
+
+    // -- Background --
     background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(variables.$menuButtonBlur);
 }
@@ -96,11 +139,18 @@
 }
 
 .searchResult {
+    // -- Layout --
     display: block;
+    align-content: center;
+
+    // -- Size --
     box-sizing: border-box;
     height: variables.$menuPillHeight;
-    align-content: center;
+
+    // -- Spacing --
     padding: 15px;
+
+    // -- Text --
     color: inherit;
     text-decoration: none;
 }

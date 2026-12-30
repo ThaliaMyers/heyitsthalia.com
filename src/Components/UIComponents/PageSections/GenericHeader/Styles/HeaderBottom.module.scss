@@ -1,8 +1,13 @@
 .headerParent {
-    position: relative;
-    min-height: 65vh;
+    // -- Layout --
     display: flex;
+    position: relative;
     align-items: flex-end;
+
+    // -- Size --
+    min-height: 65vh;
+
+    // -- Overflow --
     overflow-y: visible;
 }
 
@@ -11,12 +16,17 @@
 }
 
 .bigText {
-    padding-top: 0.15em;
-    text-box: trim-end text alphabetic;
-    padding-bottom: 0.25em;
-    margin: 0 0 -0.25em;
+    // -- Layout --
     position: relative;
     z-index: 1;
+
+    // -- Spacing --
+    margin: 0 0 -0.25em;
+    padding-top: 0.15em;
+    padding-bottom: 0.25em;
+
+    // -- Other --
+    text-box: trim-end text alphabetic;
 }
 
 

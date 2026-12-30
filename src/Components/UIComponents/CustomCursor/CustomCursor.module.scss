@@ -1,16 +1,25 @@
 @use "globalVariables";
 
 .cursor {
+    // -- Layout --
+    display: none;
     position: fixed;
-    left: -8px;
     top: -8px;
+    left: -8px;
+    z-index: 1000;
+
+    // -- Size --
     width: globalVariables.$cursorCircleSize;
     height: globalVariables.$cursorCircleSize;
+
+    // -- Border --
     border-radius: calc(globalVariables.$cursorCircleSize / 2);
+
+    // -- Background --
     backdrop-filter: globalVariables.$cursorBackdropFilter;
-    z-index: 1000;
+
+    // -- Interaction --
     pointer-events: none;
-    display: none;
 }
 
 @media (pointer: fine) {
