@@ -1,11 +1,9 @@
-import '../../../GlobalStyles/TextStyles.module.scss'
 import styles from './Homepage.module.scss'
 import Interests from "./InterestsSection/Interests.jsx";
 import GenericHeader from "@/Components/UIComponents/PageSections/GenericHeader/GenericHeader.tsx";
 import {calculateAge} from "../../../Components/Helpers/CalculateAge.tsx";
 import {getArticle} from "../../../Components/Helpers/GetNumArticle.tsx";
-import Footer from "@/Components/UIComponents/PageSections/Footer/Footer.tsx";
-import {useEffect, useState} from "react";
+
 
 export default function Homepage() {
     const birthday = new Date(2008, 2, 18);
@@ -34,7 +32,7 @@ export default function Homepage() {
             
             <Interests/>
             
-            <Footer/>
+            {/*<Footer/>*/}
         </>
     )
 }

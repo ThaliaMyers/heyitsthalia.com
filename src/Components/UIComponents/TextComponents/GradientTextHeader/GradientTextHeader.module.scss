@@ -1,7 +1,9 @@
+@use "globalVariables";
+
 .gradientHeader {
     display: inline-block;
-    font-family: var(--default-header-font), monospace;
-    background-image: var(--text-gradient);
+    font-family: globalVariables.$defaultHeaderFont;
+    background-image: globalVariables.$textGradient;
     color: transparent;
     background-clip: text;
     -webkit-background-clip: text;

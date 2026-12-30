@@ -1,0 +1,14 @@
+@use "globalVariables";
+
+.photographyDescription {
+    margin-top: 50px;
+    margin-inline: globalVariables.$websiteMargins;
+    
+    font-size: 1.2rem;
+}
+
+@media (min-width: globalVariables.$desktopScreenSize) {
+    .photographyDescription {
+        font-size: 1.3rem;
+    }
+}

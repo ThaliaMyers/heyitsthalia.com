@@ -11,8 +11,8 @@ interface GenericHeaderProps {
 }
 
 export default function GenericHeader(props: GenericHeaderProps) {
+    // Bottom alignment header
     if (props.middleText.length + props.smallText.length === 0) {
-    //     TODO: Add bottom alignment header case here
         return (
             <>
                 <div className={styles.headerContainer}>

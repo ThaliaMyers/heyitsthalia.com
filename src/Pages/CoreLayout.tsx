@@ -15,6 +15,7 @@ import AboutMe from "@/Pages/StaticLayoutPages/About/AboutMe.tsx";
 import PhotographyPage from "@/Pages/DynamicLayoutPages/Projects/Photography/Photography.tsx";
 import ProjectsPage from "@/Pages/DynamicLayoutPages/Projects/Projects.tsx";
 import PageNotFound from "@/Pages/StaticLayoutPages/404PageNotFound/PageNotFound.tsx";
+import Footer from "@/Components/UIComponents/PageSections/Footer/Footer.tsx";
 
 export default function CoreLayout() {
     return (
@@ -22,26 +23,35 @@ export default function CoreLayout() {
             <MenuExpandedProvider>
                 <MenuIsClosingProvider>
                     <BrowserRouter>
+                        {/*Automatically scroll to top on page load*/}
                         <ScrollToTop />
+                        
+                        {/*Shows navigation menu overlay*/}
                         <NavigationMenu />
+                        
+                        {/*React Router configuration*/}
                         <Routes>
                             {/*Core Navigation Pages*/}
                             <Route path="/" element={<Homepage />} />
                             <Route path="/home" element={<Navigate to="/" replace />} />
                             <Route path="/contact" element={<Contact />} />
-                            <Route path="/aboutme" element={<AboutMe />} />
+                            <Route path="/about" element={<AboutMe />} />
                             
                             {/*Projects Pages*/}
-                            <Route path="/projects" element={<ProjectsPage />}/>
-                            <Route path="/projects/photography" element={<PhotographyPage />}/>
+                            <Route path="/projects" element={<ProjectsPage />} />
+                            <Route path="/projects/photography" element={<PhotographyPage />} />
                             
                             {/*Dynamic Project Links*/}
-                            <Route path="/projects/*" element={<PageNotFound />}/>
+                            <Route path="/projects/*" element={<PageNotFound />} />
                             
                             {/*TODO: Program 404 page*/}
-                            <Route path="*" element={<PageNotFound />}/>
+                            <Route path="*" element={<PageNotFound />} />
                         </Routes>
+                        
+                        <Footer />
                     </BrowserRouter>
+                    
+                    {/*Applies the custom cursor effect*/}
                     <CustomCursor />
                 </MenuIsClosingProvider>
             </MenuExpandedProvider>

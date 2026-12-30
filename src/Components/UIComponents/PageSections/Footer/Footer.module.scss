@@ -1,32 +1,175 @@
+@use "globalVariables";
+
 li {
-    text-align: right;
+    text-align: left;
 }
 
-// Container for the whole footer component
+.divider {
+    margin-inline: 0;
+}
+
+// A horizontal spacer that takes up all available space in a flexbox
+//.horizontalSpacer {
+//    margin-left: auto;
+//}
+
+// Entire footer element 
 .footer {
+    position: relative;
+    overflow: hidden;
     margin-top: 50px;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footer {
+        height: 50vh;
+    }
+}
+
+// Inner contents of footer
+.footerContainer {
+    // Top, Right, Bottom, Left
+    margin: 10px 30px 30px 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+            "title" 
+            "nav" 
+            "email" 
+            "copyright";
+    //flex-direction: column;
+    flex: 1;
+    //gap: 20px;
+}
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerContainer {
+        margin: 30px 50px 65px 50px;
+    }
+}
+
+// Desktop footer stacking
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerContainer {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: 
+            "title nav" 
+            "copyright email";
+        //flex-direction: row;
+    }
+}
+
+// Shared styles across left and right box
+.footerBox {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+// Container for footer left half
+.leftBox {
+    align-items: start;
+}
+
+// Container for footer right half
+.rightBox {
+    align-items: end;
 }
 
 .footerTitleText {
-    margin: 50px;
+    grid-area: title;
+    //text-align: center;
 }
 
-// Container for footer navigation list
+// Footer list
 .footerList {
-    align-items: end;
+    grid-area: nav;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
     list-style: none;
+    gap: 10px;
 }
 
 // Item in footer navigation list
 .footerListItem a {
-    font-family: var(--default-header-font), monospace;
-    font-size: 3rem;
+    font-family: globalVariables.$defaultHeaderFont;
+    font-size: 4vh;
     font-weight: bold;
     text-decoration: none;
-    color: white;
+    color: globalVariables.$defaultFontColor;
     transition: opacity 200ms ease;
 }
 
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerList {
+        align-items: end;
+        gap: 20px;
+    }
+    
+    .footerListItem a {
+        font-size: 2.5rem;
+    }
+}
+
+
+
+
 .footerListItem a:hover {
     opacity: 0.6;
+}
+
+.footerSmallText {
+    color: globalVariables.$defaultFontColor;
+    font-family: globalVariables.$defaultFont;
+    font-weight: normal;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.footerEmail {
+    grid-area: email;
+    align-self: center;
+    justify-self: start;
+    margin: 0;
+}
+
+.footerCopyright {
+    grid-area: copyright;
+    align-self: center;
+    justify-self: start;
+    margin: 0;
+}
+
+@media (min-width: globalVariables.$footerStackHeight) {
+    .footerSmallText {
+        font-size: 1.5rem;
+    }
+    
+    .footerEmail {
+        align-self: end;
+        justify-self: end;
+    }
+    
+    .footerCopyright {
+        align-self: end;
+        justify-self: start;
+    }
+}
+
+.footerGrid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    transform: translateY(30%);
+    pointer-events: none;
+    z-index: 0;
 }

@@ -1,7 +1,7 @@
 @use "globalVariables";
 
 body {
-    background-color: var(--siteBackground);
+    background-color: globalVariables.$siteBackground;
     color: white;
 }
 
@@ -12,7 +12,7 @@ body {
     display: flex;
     flex-direction: column;
     width: 100%;
-    margin: var(--website-margins);
+    margin: globalVariables.$websiteMargins;
 }
 
 section {
@@ -35,20 +35,20 @@ section {
     width: fit-content;
     
     // Font options
-    font-family: var(--default-header-font), monospace;
+    font-family: globalVariables.$defaultHeaderFont;
     font-size: 15cqi;
     font-weight: bold;
     white-space: nowrap;
     
     // Gradient fill
-    background-image: var(--text-gradient);
+    background-image: globalVariables.$textGradient;
     color: transparent;
     background-clip: text;
     -webkit-background-clip: text;
 }
 
 // Handle larger screens
-@media (min-width: 576px) {
+@media (min-width: globalVariables.$desktopScreenSize) {
     .bigTextBase {
         width: fit-content;
         font-size: 12cqi;
