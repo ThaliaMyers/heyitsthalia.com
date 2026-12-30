@@ -165,7 +165,7 @@ export default function NavigationMenu() {
                                 <NavLink to="/projects" onClick={closeMenu} viewTransition>Projects</NavLink>
                             </li>
                             <li>
-                                <NavLink to="/aboutme" onClick={closeMenu} viewTransition>About Me</NavLink>
+                                <NavLink to="/about" onClick={closeMenu} viewTransition>About Me</NavLink>
                             </li>
                             <li>
                                 <NavLink to="/contact" onClick={closeMenu} viewTransition>Contact</NavLink>
