@@ -17,3 +17,6 @@ You are welcome to use my code for your own projects if you want. I don't really
 
 ## Database Info
 My website database uses Firebase Firestore to store all content.
+
+## Autoformatting
+I don't really want to write here. Anyway, autoformatting is handled through stylelint for scss. Formats on file save automatically and organizes based on custom rules for scss groups.
